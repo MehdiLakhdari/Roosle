@@ -17,7 +17,6 @@
       --accent-2: #818cf8;
       --success: #22c55e;
       --warning: #f59e0b;
-      --danger: #ef4444;
       --radius: 18px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
@@ -57,7 +56,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -95,6 +93,8 @@
       font-weight: 900;
       font-size: 1.05rem;
       box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+      cursor: pointer;
+      user-select: none;
     }
 
     .brand small {
@@ -198,7 +198,6 @@
       border-radius: 10px;
     }
 
-    /* Hero */
     .hero {
       padding: 64px 0 42px;
     }
@@ -346,7 +345,6 @@
       white-space: nowrap;
     }
 
-    /* Sections */
     section {
       padding: 52px 0;
     }
@@ -374,7 +372,6 @@
       max-width: 650px;
     }
 
-    /* Services & Pricing */
     .cards-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -425,7 +422,6 @@
       margin-right: 6px;
     }
 
-    /* Portfolio */
     .cards-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -470,7 +466,6 @@
       color: #86efac;
     }
 
-    /* Order Form */
     .order-box {
       background: var(--card);
       border: 1px solid var(--line);
@@ -535,14 +530,20 @@
       color: #86efac;
     }
 
-    /* Admin Section */
+    .alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
     .admin-panel {
       display: none;
       background: var(--card);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: var(--radius);
       padding: 26px;
-      margin-top: 20px;
+      margin-top: 24px;
     }
 
     .admin-panel.open {
@@ -599,7 +600,6 @@
       color: #86efac;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -686,7 +686,7 @@
   <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
-        <div class="brand-mark">R</div>
+        <div class="brand-mark" id="secretLogoTrigger" title="Roosle Studio">R</div>
         <div>
           ROOSLE STUDIO
           <small data-i18n="brandSub">Web • Logos • Publicité</small>
@@ -707,21 +707,17 @@
           <button type="button" class="lang-btn" data-lang="ar">عربي</button>
           <button type="button" class="lang-btn" data-lang="kab">KAB</button>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="openAdminBtn" data-i18n="adminBtn">
-          Espace Admin
-        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="badge" data-i18n="heroBadge">Studio Digital • Tarifs Clairs</div>
           <h1>
-            <span data-i18n="heroTitle1">Donnez une image forte avec</span>
+            <span data-i18n="heroTitle1">Donnez une image forte avec </span>
             <span class="gradient-text" data-i18n="heroTitle2">Roosle Studio</span>
           </h1>
           <p data-i18n="heroDesc">
@@ -774,7 +770,6 @@
       </div>
     </section>
 
-    <!-- Services & Tarifs -->
     <section id="services">
       <div class="container">
         <div class="section-head">
@@ -831,7 +826,6 @@
       </div>
     </section>
 
-    <!-- Projets -->
     <section id="projets">
       <div class="container">
         <div class="section-head">
@@ -871,13 +865,12 @@
       </div>
     </section>
 
-    <!-- Commande -->
     <section id="commander">
       <div class="container">
         <div class="section-head">
           <span data-i18n="secOrderTag">Commande</span>
           <h2 data-i18n="secOrderTitle">Démarrer votre projet</h2>
-          <p data-i18n="secOrderDesc">Remplissez ce formulaire : votre demande est enregistrée et visible dans l'espace admin.</p>
+          <p data-i18n="secOrderDesc">Remplissez ce formulaire : votre demande est transmise directement au studio.</p>
         </div>
 
         <div class="order-box">
@@ -908,25 +901,25 @@
             </div>
 
             <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
-              <button type="submit" class="btn btn-primary" data-i18n="submitOrder">Envoyer la demande</button>
+              <button type="submit" class="btn btn-primary" id="submitOrderBtn" data-i18n="submitOrder">Envoyer la demande</button>
             </div>
 
-            <div id="orderSuccess" class="alert success" data-i18n="orderSuccess">
-              Votre demande a bien été enregistrée ! Vous pouvez la consulter dans l'Espace Admin.
-            </div>
+            <div id="orderStatusMsg" class="alert"></div>
           </form>
         </div>
 
-        <!-- Espace Admin -->
         <div id="adminPanel" class="admin-panel">
           <div class="admin-header">
             <div>
               <h3 data-i18n="adminTitle">Tableau de bord des commandes</h3>
               <p style="color:var(--muted); font-size:0.86rem;" data-i18n="adminSub">
-                Stockage local sur ce navigateur (code PIN actif).
+                Synchronisé en direct avec votre base Firebase.
               </p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="refreshOrdersBtn" data-i18n="refreshOrders">
+                Actualiser
+              </button>
               <button type="button" class="btn btn-ghost btn-sm" id="clearOrdersBtn" data-i18n="clearOrders">
                 Vider la liste
               </button>
@@ -956,7 +949,6 @@
     </section>
   </main>
 
-  <!-- Modal PIN Admin -->
   <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <h3 data-i18n="pinTitle">Accès Espace Admin</h3>
@@ -980,8 +972,8 @@
   </footer>
 
   <script>
+    const DB_URL = "https://roosle-882f1-default-rtdb.firebaseio.com";
     const ADMIN_PIN = "1234";
-    const STORAGE_KEY = "roosle_studio_orders_v1";
 
     const translations = {
       fr: {
@@ -990,7 +982,6 @@
         navPricing: "Tarifs",
         navWork: "Réalisations",
         navOrder: "Commander",
-        adminBtn: "Espace Admin",
         heroBadge: "Studio Digital • Tarifs Clairs",
         heroTitle1: "Donnez une image forte avec ",
         heroTitle2: "Roosle Studio",
@@ -1035,15 +1026,17 @@
         p3Desc: "Visuels accrocheurs conçus pour mettre en avant vos offres et promotions.",
         secOrderTag: "Commande",
         secOrderTitle: "Démarrer votre projet",
-        secOrderDesc: "Remplissez ce formulaire : votre demande est enregistrée et visible dans l'espace admin.",
+        secOrderDesc: "Remplissez ce formulaire : votre demande est transmise directement au studio.",
         lblName: "Nom ou entreprise *",
         lblContact: "Email ou téléphone *",
         lblService: "Service souhaité *",
         lblNotes: "Détails du projet",
         submitOrder: "Envoyer la demande",
-        orderSuccess: "Votre demande a bien été enregistrée ! Vous pouvez la consulter dans l'Espace Admin.",
+        orderSuccess: "Votre demande a bien été envoyée ! Nous reviendrons vers vous rapidement.",
+        orderError: "Impossible d'envoyer la commande. Vérifiez la configuration de la base de données.",
         adminTitle: "Tableau de bord des commandes",
-        adminSub: "Stockage local sur ce navigateur (code PIN actif).",
+        adminSub: "Synchronisé en direct avec votre base Firebase.",
+        refreshOrders: "Actualiser",
         clearOrders: "Vider la liste",
         closeAdmin: "Fermer",
         thClient: "Client",
@@ -1063,6 +1056,7 @@
         statusDone: "Terminé",
         toggleStatus: "Changer statut",
         deleteRow: "Supprimer",
+        loadingOrders: "Chargement des commandes...",
         noOrders: "Aucune commande enregistrée pour le moment."
       },
       en: {
@@ -1071,7 +1065,6 @@
         navPricing: "Pricing",
         navWork: "Work",
         navOrder: "Order",
-        adminBtn: "Admin Space",
         heroBadge: "Digital Studio • Clear Pricing",
         heroTitle1: "Build a strong brand with ",
         heroTitle2: "Roosle Studio",
@@ -1116,15 +1109,17 @@
         p3Desc: "Eye-catching visuals designed to highlight offers and launches.",
         secOrderTag: "Order",
         secOrderTitle: "Start your project",
-        secOrderDesc: "Fill out this form: your request is saved and visible in the admin space.",
+        secOrderDesc: "Fill out this form: your request is sent directly to the studio.",
         lblName: "Name or company *",
         lblContact: "Email or phone *",
         lblService: "Selected service *",
         lblNotes: "Project details",
         submitOrder: "Submit request",
-        orderSuccess: "Your request has been saved! You can view it in the Admin Space.",
+        orderSuccess: "Your request has been sent! We will get back to you shortly.",
+        orderError: "Could not send the order. Check the database configuration.",
         adminTitle: "Orders Dashboard",
-        adminSub: "Stored locally in this browser (PIN protected).",
+        adminSub: "Live synced with your Firebase database.",
+        refreshOrders: "Refresh",
         clearOrders: "Clear all",
         closeAdmin: "Close",
         thClient: "Client",
@@ -1144,6 +1139,7 @@
         statusDone: "Completed",
         toggleStatus: "Toggle status",
         deleteRow: "Delete",
+        loadingOrders: "Loading orders...",
         noOrders: "No orders recorded yet."
       },
       ar: {
@@ -1152,7 +1148,6 @@
         navPricing: "الأسعار",
         navWork: "الأعمال",
         navOrder: "اطلب الآن",
-        adminBtn: "لوحة الإدارة",
         heroBadge: "استوديو رقمي • أسعار واضحة",
         heroTitle1: "أبرز مشروعك بقوة مع ",
         heroTitle2: "Roosle Studio",
@@ -1197,15 +1192,17 @@
         p3Desc: "تصاميم لافتة لإبراز العروض والحملات الترويجية.",
         secOrderTag: "طلب خدمة",
         secOrderTitle: "ابدأ مشروعك الآن",
-        secOrderDesc: "املأ النموذج وسيتم حفظ طلبك وعرضه في لوحة الإدارة.",
+        secOrderDesc: "املأ النموذج وسيتم إرسال طلبك مباشرة إلى الاستوديو.",
         lblName: "الاسم أو الشركة *",
         lblContact: "البريد الإلكتروني أو الهاتف *",
         lblService: "الخدمة المطلوبة *",
         lblNotes: "تفاصيل المشروع",
         submitOrder: "إرسال الطلب",
-        orderSuccess: "تم حفظ طلبك بنجاح! يمكنك متابعته من لوحة الإدارة.",
+        orderSuccess: "تم إرسال طلبك بنجاح! سنتواصل معك قريباً.",
+        orderError: "تعذر إرسال الطلب. تحقق من إعداد قاعدة البيانات.",
         adminTitle: "جدول إدارة الطلبات",
-        adminSub: "محفوظ محلياً في هذا المتصفح (محمي برمز PIN).",
+        adminSub: "متصل مباشرة بقاعدة بيانات Firebase.",
+        refreshOrders: "تحديث",
         clearOrders: "مسح الكل",
         closeAdmin: "إغلاق",
         thClient: "العميل",
@@ -1225,6 +1222,7 @@
         statusDone: "مكتمل",
         toggleStatus: "تغيير الحالة",
         deleteRow: "حذف",
+        loadingOrders: "جاري تحميل الطلبات...",
         noOrders: "لا توجد طلبات مسجلة حالياً."
       },
       kab: {
@@ -1233,7 +1231,6 @@
         navPricing: "Ssumat",
         navWork: "Ayen Nexdem",
         navOrder: "Suter",
-        adminBtn: "Tallunt Admin",
         heroBadge: "Axxam Umḍin • Ssumat Sbedden",
         heroTitle1: "Snerni tamagit-ik s ",
         heroTitle2: "Roosle Studio",
@@ -1278,15 +1275,17 @@
         p3Desc: "Isɣan ijehden i ussken n yisutar d yidles-ik.",
         secOrderTag: "Assuter",
         secOrderTitle: "Bdu asenfar-ik",
-        secOrderDesc: "Ččar tiferkit-a : assuter-ik ad yettwakles deg tallunt admin.",
+        secOrderDesc: "Ččar tiferkit-a : assuter-ik ad yettwazen srid.",
         lblName: "Isem neɣ takebbanit *",
         lblContact: "Imayl neɣ tilifun *",
         lblService: "Ameẓlu yettwasutren *",
         lblNotes: "Talɣut ɣef usenfar",
         submitOrder: "Azen assuter",
-        orderSuccess: "Assuter-ik yettwakles ! Tzemreḍ ad t-twaliḍ deg tallunt Admin.",
+        orderSuccess: "Assuter-ik yettwazen ! Ad k-d-nerr s tɣawla.",
+        orderError: "Yella wugur deg tuzna. Sefqed tansa n Firebase.",
         adminTitle: "Tafelwit n yisutar",
-        adminSub: "Yettwakles deg yiminig-a (s tengalt PIN).",
+        adminSub: "Yeqqen srid ɣer Firebase.",
+        refreshOrders: "Sismeḍ",
         clearOrders: "Sfeḍ akk",
         closeAdmin: "Mdel",
         thClient: "Amɣar",
@@ -1306,11 +1305,59 @@
         statusDone: "Immed",
         toggleStatus: "Beddel addad",
         deleteRow: "Kkes",
+        loadingOrders: "Asali n yisutar...",
         noOrders: "Ulac isutar yettwaklsen ar tura."
       }
     };
 
     let currentLang = "fr";
+
+    function cleanDbUrl() {
+      return DB_URL.trim().replace(/\/+$/, "");
+    }
+
+    async function dbAddOrder(order) {
+      const res = await fetch(`${cleanDbUrl()}/orders.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      });
+      if (!res.ok) throw new Error("DB POST failed");
+      return res.json();
+    }
+
+    async function dbGetOrders() {
+      const res = await fetch(`${cleanDbUrl()}/orders.json`);
+      if (!res.ok) throw new Error("DB GET failed");
+      const data = await res.json();
+      if (!data) return [];
+      return Object.entries(data)
+        .map(([id, val]) => ({ id, ...val }))
+        .reverse();
+    }
+
+    async function dbToggleOrder(id, currentDone) {
+      await fetch(`${cleanDbUrl()}/orders/${id}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ done: !currentDone })
+      });
+      await renderOrders();
+    }
+
+    async function dbDeleteOrder(id) {
+      await fetch(`${cleanDbUrl()}/orders/${id}.json`, {
+        method: "DELETE"
+      });
+      await renderOrders();
+    }
+
+    async function dbClearOrders() {
+      await fetch(`${cleanDbUrl()}/orders.json`, {
+        method: "DELETE"
+      });
+      await renderOrders();
+    }
 
     function applyLanguage(lang) {
       currentLang = lang;
@@ -1329,19 +1376,9 @@
         }
       });
 
-      renderOrders();
-    }
-
-    function getOrders() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
+      if (document.getElementById("adminPanel").classList.contains("open")) {
+        renderOrders();
       }
-    }
-
-    function saveOrders(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     }
 
     function selectService(value) {
@@ -1349,45 +1386,38 @@
       if (sel) sel.value = value;
     }
 
-    function renderOrders() {
+    async function renderOrders() {
       const tbody = document.getElementById("ordersTableBody");
       const dict = translations[currentLang] || translations.fr;
-      const orders = getOrders();
+      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:22px;">${dict.loadingOrders}</td></tr>`;
 
-      if (!orders.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:22px;">${dict.noOrders}</td></tr>`;
-        return;
+      try {
+        const orders = await dbGetOrders();
+        if (!orders.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:22px;">${dict.noOrders}</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = orders.map(item => `
+          <tr>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
+            <td>${escapeHtml(item.contact)}</td>
+            <td>${escapeHtml(item.service)}</td>
+            <td>${escapeHtml(item.notes || "-")}</td>
+            <td>
+              <span class="status-pill ${item.done ? "st-done" : "st-pending"}">
+                ${item.done ? dict.statusDone : dict.statusPending}
+              </span>
+            </td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="dbToggleOrder('${item.id}', ${Boolean(item.done)})">${dict.toggleStatus}</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="dbDeleteOrder('${item.id}')">${dict.deleteRow}</button>
+            </td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:#fca5a5; text-align:center; padding:22px;">${dict.orderError}</td></tr>`;
       }
-
-      tbody.innerHTML = orders.map(item => `
-        <tr>
-          <td><strong>${escapeHtml(item.name)}</strong></td>
-          <td>${escapeHtml(item.contact)}</td>
-          <td>${escapeHtml(item.service)}</td>
-          <td>${escapeHtml(item.notes || "-")}</td>
-          <td>
-            <span class="status-pill ${item.done ? "st-done" : "st-pending"}">
-              ${item.done ? dict.statusDone : dict.statusPending}
-            </span>
-          </td>
-          <td style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleOrder('${item.id}')">${dict.toggleStatus}</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="deleteOrder('${item.id}')">${dict.deleteRow}</button>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function toggleOrder(id) {
-      const orders = getOrders().map(o => o.id === id ? { ...o, done: !o.done } : o);
-      saveOrders(orders);
-      renderOrders();
-    }
-
-    function deleteOrder(id) {
-      const orders = getOrders().filter(o => o.id !== id);
-      saveOrders(orders);
-      renderOrders();
     }
 
     function escapeHtml(str) {
@@ -1398,60 +1428,92 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Events
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    document.getElementById("orderForm").addEventListener("submit", e => {
+    document.getElementById("orderForm").addEventListener("submit", async e => {
       e.preventDefault();
+      const dict = translations[currentLang] || translations.fr;
+      const statusBox = document.getElementById("orderStatusMsg");
+      const submitBtn = document.getElementById("submitOrderBtn");
+
       const name = document.getElementById("clientName").value.trim();
       const contact = document.getElementById("clientContact").value.trim();
       const service = document.getElementById("serviceSelect").value;
       const notes = document.getElementById("projectNotes").value.trim();
       if (!name || !contact) return;
 
-      const orders = getOrders();
-      orders.unshift({
-        id: String(Date.now()),
-        name,
-        contact,
-        service,
-        notes,
-        done: false
-      });
-      saveOrders(orders);
-      renderOrders();
+      submitBtn.disabled = true;
+      statusBox.className = "alert";
 
-      e.target.reset();
-      const successBox = document.getElementById("orderSuccess");
-      successBox.classList.add("success");
-      setTimeout(() => successBox.classList.remove("success"), 4500);
+      try {
+        await dbAddOrder({
+          name,
+          contact,
+          service,
+          notes,
+          done: false,
+          createdAt: new Date().toISOString()
+        });
+
+        e.target.reset();
+        statusBox.textContent = dict.orderSuccess;
+        statusBox.className = "alert success";
+
+        if (document.getElementById("adminPanel").classList.contains("open")) {
+          await renderOrders();
+        }
+      } catch (err) {
+        statusBox.textContent = dict.orderError;
+        statusBox.className = "alert error";
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
-    // Admin PIN Modal
     const pinModal = document.getElementById("pinModal");
     const pinInput = document.getElementById("pinInput");
     const pinError = document.getElementById("pinError");
     const adminPanel = document.getElementById("adminPanel");
+    let logoClicks = 0;
+    let clickTimer = null;
 
-    document.getElementById("openAdminBtn").addEventListener("click", () => {
+    function openPinModal() {
       pinError.textContent = "";
       pinInput.value = "";
       pinModal.classList.add("open");
       setTimeout(() => pinInput.focus(), 50);
+    }
+
+    document.getElementById("secretLogoTrigger").addEventListener("click", e => {
+      e.preventDefault();
+      logoClicks += 1;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => { logoClicks = 0; }, 700);
+      if (logoClicks >= 3) {
+        logoClicks = 0;
+        openPinModal();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "F9") {
+        e.preventDefault();
+        openPinModal();
+      }
     });
 
     document.getElementById("cancelPinBtn").addEventListener("click", () => {
       pinModal.classList.remove("open");
     });
 
-    function tryUnlock() {
+    async function tryUnlock() {
       const dict = translations[currentLang] || translations.fr;
       if (pinInput.value.trim() === ADMIN_PIN) {
         pinModal.classList.remove("open");
         adminPanel.classList.add("open");
-        renderOrders();
+        await renderOrders();
         adminPanel.scrollIntoView({ behavior: "smooth" });
       } else {
         pinError.textContent = dict.pinWrong;
@@ -1463,16 +1525,12 @@
       if (e.key === "Enter") tryUnlock();
     });
 
+    document.getElementById("refreshOrdersBtn").addEventListener("click", renderOrders);
     document.getElementById("closeAdminBtn").addEventListener("click", () => {
       adminPanel.classList.remove("open");
     });
+    document.getElementById("clearOrdersBtn").addEventListener("click", dbClearOrders);
 
-    document.getElementById("clearOrdersBtn").addEventListener("click", () => {
-      saveOrders([]);
-      renderOrders();
-    });
-
-    // Initial render
     applyLanguage("fr");
   </script>
 </body>
