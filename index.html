@@ -1,1478 +1,1479 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr" class="scroll-smooth">
+<html lang="fr" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roosle Studio | Web, Logos & Publicité — Prix Fixes</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Inter, Space Grotesk & Cairo (for crisp Arabic typography) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roosle Studio — Web, Logos & Publicité</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-soft: #0d1424;
+      --card: rgba(15, 23, 42, 0.78);
+      --card-hover: rgba(21, 33, 59, 0.92);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Cairo', 'sans-serif'],
-                        display: ['Space Grotesk', 'Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: {
-                            950: '#050505',
-                            900: '#0A0A0A',
-                            850: '#121212',
-                            800: '#18181B',
-                            700: '#27272A',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        /* Subtle monochrome architectural grid background */
-        .bg-tech-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-        }
-        /* RTL utility adjustments */
-        [dir="rtl"] .font-display {
-            font-family: 'Cairo', sans-serif;
-        }
-    </style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(129, 140, 248, 0.14), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #06101d;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.24);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: var(--card-hover);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .stat-box span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .showcase-card {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(13, 20, 36, 0.85));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+
+    .offer-mini {
+      display: grid;
+      gap: 14px;
+    }
+
+    .offer-item {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .offer-item h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .offer-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .price-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head span {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-top: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 650px;
+    }
+
+    /* Services & Pricing */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: var(--card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .price-big {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin: 18px 0 22px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .feature-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Portfolio */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .portfolio-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-preview {
+      height: 110px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--line);
+    }
+
+    .prev-1 {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.9));
+      color: #7dd3fc;
+    }
+
+    .prev-2 {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(15, 23, 42, 0.9));
+      color: #e9d5ff;
+    }
+
+    .prev-3 {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(15, 23, 42, 0.9));
+      color: #86efac;
+    }
+
+    /* Order Form */
+    .order-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      max-width: 760px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    input, select, textarea {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .alert {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .alert.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    /* Admin Section */
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-top: 20px;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .st-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .st-done {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(400px, 100%);
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cards-2, .cards-3 {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stats, .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-white selection:text-black overflow-x-hidden">
+<body>
 
-    <!-- =================================================================
-         NAVIGATION BAR WITH 4-LANGUAGE SWITCHER
-    ================================================================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian-950/90 backdrop-blur-xl border-b border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Brand Logo -->
-                <a href="#top" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-white via-zinc-300 to-zinc-600 p-[1px] shadow-lg shadow-white/5">
-                        <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center group-hover:bg-white transition-colors duration-300">
-                            <span class="font-display font-bold text-lg text-white group-hover:text-black transition-colors">R</span>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="font-display text-xl tracking-tight font-bold text-white block leading-none">ROOSLE STUDIO</span>
-                        <span data-i18n="brand_tagline" class="text-[11px] text-zinc-400 tracking-widest uppercase block mt-1">Web • Logos • Pub</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-zinc-300">
-                    <a href="#services" data-i18n="nav_services" class="hover:text-white transition-colors">Services</a>
-                    <a href="#pricing" data-i18n="nav_pricing" class="hover:text-white transition-colors">Prix Fixes</a>
-                    <a href="#portfolio" data-i18n="nav_portfolio" class="hover:text-white transition-colors">Réalisations</a>
-                    <a href="#order" data-i18n="nav_order" class="hover:text-white transition-colors">Commander</a>
-                </nav>
-
-                <!-- Language Switcher & CTA -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- 4-Language Pill Switcher -->
-                    <div class="flex items-center bg-obsidian-800 border border-zinc-700/80 rounded-full p-1" role="group" aria-label="Sélecteur de langue">
-                        <button type="button" onclick="setLanguage('fr')" data-lang-btn="fr" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all bg-white text-black">
-                            FR
-                        </button>
-                        <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white">
-                            EN
-                        </button>
-                        <button type="button" onclick="setLanguage('ar')" data-lang-btn="ar" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white">
-                            عربي
-                        </button>
-                        <button type="button" onclick="setLanguage('kab')" data-lang-btn="kab" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white">
-                            KAB
-                        </button>
-                    </div>
-
-                    <a href="#pricing" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold text-xs uppercase tracking-wider transition-all">
-                        <span data-i18n="nav_cta">Voir les Tarifs</span>
-                    </a>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2 rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          ROOSLE STUDIO
+          <small data-i18n="brandSub">Web • Logos • Publicité</small>
         </div>
+      </a>
 
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-900 border-t border-zinc-800 px-4 py-5 space-y-2">
-            <a href="#services" data-i18n="nav_services" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 font-medium">Services</a>
-            <a href="#pricing" data-i18n="nav_pricing" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 font-medium">Prix Fixes</a>
-            <a href="#portfolio" data-i18n="nav_portfolio" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-zinc-800 font-medium">Réalisations</a>
-            <a href="#order" data-i18n="nav_order" class="mobile-link block px-4 py-3 rounded-xl bg-white text-black text-center font-semibold mt-3">Commander un Projet</a>
-            <button type="button" onclick="openAdminModal()" class="w-full text-left rtl:text-right px-4 py-3 rounded-xl border border-zinc-700 text-zinc-300 hover:text-white font-medium flex items-center justify-between mt-2">
-                <span data-i18n="admin_btn">Espace Admin / Commandes</span>
-                <span id="mobile-admin-badge" class="px-2 py-0.5 rounded-full bg-white text-black text-xs font-bold">0</span>
-            </button>
+      <nav>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#tarifs" data-i18n="navPricing">Tarifs</a>
+        <a href="#projets" data-i18n="navWork">Réalisations</a>
+        <a href="#commander" data-i18n="navOrder">Commander</a>
+      </nav>
+
+      <div class="right-controls">
+        <div class="lang-switch" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+          <button type="button" class="lang-btn" data-lang="kab">KAB</button>
         </div>
-    </header>
-
-    <!-- =================================================================
-         HERO SECTION (MONOCHROME TECH GRADIENT)
-    ================================================================== -->
-    <section id="top" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 bg-tech-grid overflow-hidden border-b border-zinc-800/80">
-        <!-- Radial Monochrome Spotlight -->
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-white/10 via-zinc-500/5 to-transparent blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900 border border-zinc-700/80 text-zinc-300 text-xs font-medium mb-8">
-                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                <span data-i18n="hero_badge">Studio Informatique & Créatif • Tarifs 100% Fixes</span>
-            </div>
-
-            <h1 data-i18n="hero_title" class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight max-w-4xl mx-auto leading-[1.1] bg-gradient-to-b from-white via-zinc-100 to-zinc-500 bg-clip-text text-transparent">
-                Sites Web, Logos & Publicité digitale à prix fixes.
-            </h1>
-
-            <p data-i18n="hero_subtitle" class="mt-6 text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto font-light leading-relaxed">
-                Roosle Studio conçoit votre identité de marque, développe votre site internet haute performance et lance vos campagnes publicitaires sans devis interminables ni frais cachés.
-            </p>
-
-            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold text-sm transition-all shadow-xl shadow-white/10">
-                    <span data-i18n="hero_cta_primary">Découvrir nos Prix Fixes</span>
-                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-                </a>
-                <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-obsidian-800 hover:bg-zinc-800 border border-zinc-700 text-white font-medium text-sm transition-all">
-                    <span data-i18n="hero_cta_secondary">Voir nos Réalisations</span>
-                </a>
-            </div>
-
-            <!-- Key Guarantees Bar -->
-            <div class="mt-16 pt-10 border-t border-zinc-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-                <div class="text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-bold text-white">0 €</p>
-                    <p data-i18n="stat_hidden" class="text-xs text-zinc-400 mt-1">De frais cachés</p>
-                </div>
-                <div class="text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-bold text-white">48h – 7j</p>
-                    <p data-i18n="stat_delivery" class="text-xs text-zinc-400 mt-1">Livraison rapide garantie</p>
-                </div>
-                <div class="text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-bold text-white">100%</p>
-                    <p data-i18n="stat_ownership" class="text-xs text-zinc-400 mt-1">Fichiers sources inclus</p>
-                </div>
-                <div class="text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-bold text-white">4 Langues</p>
-                    <p data-i18n="stat_support" class="text-xs text-zinc-400 mt-1">FR • EN • عربي • KAB</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =================================================================
-         CORE EXPERTISE / SERVICES OVERVIEW
-    ================================================================== -->
-    <section id="services" class="py-24 bg-obsidian-900 border-b border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl mb-16">
-                <span data-i18n="services_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Notre Savoir-Faire</span>
-                <h2 data-i18n="services_title" class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Trois pôles d'expertise digitale.</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Pillar 1: Logos -->
-                <div class="p-8 rounded-3xl bg-gradient-to-b from-zinc-900 to-obsidian-950 border border-zinc-800 hover:border-zinc-600 transition-all group">
-                    <div class="w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white mb-6 group-hover:bg-white group-hover:text-black transition-colors">
-                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
-                    </div>
-                    <h3 data-i18n="pillar_logo_title" class="font-display text-2xl font-bold text-white">Logos & Identité Visuelle</h3>
-                    <p data-i18n="pillar_logo_desc" class="text-zinc-400 text-sm mt-3 leading-relaxed">
-                        Création de logos vectoriels mémorables, typographies sur-mesure et chartes graphiques complètes prêtes pour l'impression et le digital.
-                    </p>
-                </div>
-
-                <!-- Pillar 2: Websites -->
-                <div class="p-8 rounded-3xl bg-gradient-to-b from-zinc-900 to-obsidian-950 border border-zinc-800 hover:border-zinc-600 transition-all group">
-                    <div class="w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white mb-6 group-hover:bg-white group-hover:text-black transition-colors">
-                        <i data-lucide="code-2" class="w-6 h-6"></i>
-                    </div>
-                    <h3 data-i18n="pillar_web_title" class="font-display text-2xl font-bold text-white">Création de Sites Web</h3>
-                    <p data-i18n="pillar_web_desc" class="text-zinc-400 text-sm mt-3 leading-relaxed">
-                        Sites vitrines modernes, landing pages et boutiques e-commerce ultra-rapides, 100% responsives sur mobile et optimisés SEO.
-                    </p>
-                </div>
-
-                <!-- Pillar 3: Ads -->
-                <div class="p-8 rounded-3xl bg-gradient-to-b from-zinc-900 to-obsidian-950 border border-zinc-800 hover:border-zinc-600 transition-all group">
-                    <div class="w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white mb-6 group-hover:bg-white group-hover:text-black transition-colors">
-                        <i data-lucide="megaphone" class="w-6 h-6"></i>
-                    </div>
-                    <h3 data-i18n="pillar_ads_title" class="font-display text-2xl font-bold text-white">Publicité & Social Ads</h3>
-                    <p data-i18n="pillar_ads_desc" class="text-zinc-400 text-sm mt-3 leading-relaxed">
-                        Conception d'affiches publicitaires, bannières sponsorisées, vidéos courtes et campagnes Meta / TikTok / Google orientées conversion.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =================================================================
-         FIXED PRICING SECTION (PRIX FIXES GARANTIS)
-    ================================================================== -->
-    <section id="pricing" class="py-24 bg-obsidian-950 bg-tech-grid border-b border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span data-i18n="pricing_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Transparence Totale</span>
-                <h2 data-i18n="pricing_title" class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Nos Packs à Prix Fixes</h2>
-                <p data-i18n="pricing_subtitle" class="text-zinc-400 text-sm sm:text-base mt-3">
-                    Choisissez votre pack, payez exactement le prix affiché. Aucune surprise.
-                </p>
-            </div>
-
-            <!-- Category Filter Pills -->
-            <div class="flex flex-wrap justify-center gap-2 mb-12" id="pricing-filters">
-                <button type="button" data-filter="all" data-i18n="filter_all" class="pricing-filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-black transition-all">
-                    Tous les Packs
-                </button>
-                <button type="button" data-filter="logo" data-i18n="filter_logo" class="pricing-filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white transition-all">
-                    Logos & Branding
-                </button>
-                <button type="button" data-filter="web" data-i18n="filter_web" class="pricing-filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white transition-all">
-                    Sites Web
-                </button>
-                <button type="button" data-filter="ads" data-i18n="filter_ads" class="pricing-filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white transition-all">
-                    Publicité & Pub
-                </button>
-            </div>
-
-            <!-- Dynamic Pricing Cards Grid -->
-            <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Cards injected dynamically by JS according to selected language -->
-            </div>
-        </div>
-    </section>
-
-    <!-- =================================================================
-         PORTFOLIO / RÉALISATIONS
-    ================================================================== -->
-    <section id="portfolio" class="py-24 bg-obsidian-900 border-b border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-                <div>
-                    <span data-i18n="portfolio_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Portfolio</span>
-                    <h2 data-i18n="portfolio_title" class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Dernières Réalisations</h2>
-                </div>
-                <p data-i18n="portfolio_subtitle" class="text-zinc-400 text-sm max-w-md">
-                    Aperçu de nos créations graphiques, plateformes web et campagnes publicitaires conçues pour nos clients.
-                </p>
-            </div>
-
-            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Portfolio items injected dynamically -->
-            </div>
-        </div>
-    </section>
-
-    <!-- =================================================================
-         INTERACTIVE ORDER FORM (COMMANDE DIRECTE PRIX FIXE)
-    ================================================================== -->
-    <section id="order" class="py-24 bg-obsidian-950 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-12">
-                <span data-i18n="order_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Démarrer Maintenant</span>
-                <h2 data-i18n="order_title" class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Commander votre Projet</h2>
-                <p data-i18n="order_subtitle" class="text-zinc-400 text-sm sm:text-base mt-3">
-                    Sélectionnez votre pack à prix fixe et recevez votre confirmation immédiate sous 24h.
-                </p>
-            </div>
-
-            <div class="bg-obsidian-900 border border-zinc-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-                <form id="order-form" class="space-y-6" novalidate>
-                    <!-- Package Selector -->
-                    <div>
-                        <label for="order-package" data-i18n="form_label_pack" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                            1. Pack choisi (Prix Fixe) *
-                        </label>
-                        <div class="relative">
-                            <select id="order-package" required class="w-full appearance-none bg-obsidian-950 border border-zinc-700 focus:border-white rounded-xl px-4 py-3.5 text-white text-sm outline-none transition-colors">
-                                <!-- Options populated dynamically -->
-                            </select>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 absolute right-4 rtl:right-auto rtl:left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        </div>
-                    </div>
-
-                    <!-- Client Contact Details -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="client-name" data-i18n="form_label_name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                                2. Nom / Entreprise *
-                            </label>
-                            <input type="text" id="client-name" required class="w-full bg-obsidian-950 border border-zinc-700 focus:border-white rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="Roosle Tech">
-                        </div>
-                        <div>
-                            <label for="client-contact" data-i18n="form_label_contact" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                                3. Email ou WhatsApp *
-                            </label>
-                            <input type="text" id="client-contact" required class="w-full bg-obsidian-950 border border-zinc-700 focus:border-white rounded-xl px-4 py-3 text-white text-sm outline-none" placeholder="+33 6 00 00 00 00">
-                        </div>
-                    </div>
-
-                    <!-- Brief -->
-                    <div>
-                        <label for="client-brief" data-i18n="form_label_brief" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
-                            4. Détails du projet (Nom du logo, style souhaité, lien...)
-                        </label>
-                        <textarea id="client-brief" rows="3" class="w-full bg-obsidian-950 border border-zinc-700 focus:border-white rounded-xl px-4 py-3 text-white text-sm outline-none resize-none"></textarea>
-                    </div>
-
-                    <!-- Fixed Price Total Box -->
-                    <div class="p-5 rounded-2xl bg-obsidian-950 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <span data-i18n="form_total_label" class="text-xs uppercase tracking-wider text-zinc-400 block">Tarif Fixe Garanti</span>
-                            <span id="selected-pack-name" class="text-sm font-medium text-white mt-0.5 block">—</span>
-                        </div>
-                        <div class="text-left sm:text-right rtl:sm:text-left">
-                            <span id="selected-pack-price" class="font-display text-3xl font-bold text-white">0 €</span>
-                        </div>
-                    </div>
-
-                    <!-- Validation Error Banner -->
-                    <div id="order-error" class="hidden p-3.5 rounded-xl bg-zinc-900 border border-white/40 text-white text-xs flex items-center gap-2">
-                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-                        <span id="order-error-msg" data-i18n="form_error">Veuillez remplir votre nom et votre contact.</span>
-                    </div>
-
-                    <button type="submit" class="w-full py-4 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-white/10">
-                        <span data-i18n="form_submit">Valider ma Commande</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </form>
-
-                <!-- Confirmation Receipt -->
-                <div id="order-confirmation" class="hidden text-center py-8 space-y-6">
-                    <div class="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center mx-auto shadow-lg">
-                        <i data-lucide="check" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <span data-i18n="conf_badge" class="text-xs uppercase tracking-widest text-zinc-400">Commande Enregistrée</span>
-                        <h3 data-i18n="conf_title" class="font-display text-3xl font-bold text-white mt-1">Merci ! Votre projet est lancé.</h3>
-                        <p data-i18n="conf_desc" class="text-zinc-400 text-sm mt-2 max-w-md mx-auto">
-                            Un chef de projet Roosle Studio vous contactera très rapidement avec le récapitulatif de votre pack.
-                        </p>
-                    </div>
-
-                    <div class="max-w-md mx-auto bg-obsidian-950 border border-zinc-800 rounded-2xl p-5 text-left rtl:text-right space-y-2.5 text-sm">
-                        <div class="flex justify-between border-b border-zinc-800 pb-2">
-                            <span data-i18n="conf_ref" class="text-zinc-400">Référence :</span>
-                            <span id="receipt-ref" class="font-mono font-bold text-white">#RSL-2026</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span data-i18n="conf_client" class="text-zinc-400">Client :</span>
-                            <span id="receipt-client" class="text-white font-medium"></span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span data-i18n="conf_pack" class="text-zinc-400">Pack :</span>
-                            <span id="receipt-pack" class="text-white font-medium"></span>
-                        </div>
-                        <div class="flex justify-between pt-2 border-t border-zinc-800">
-                            <span data-i18n="conf_price" class="text-zinc-400">Prix Fixe :</span>
-                            <span id="receipt-price" class="font-display font-bold text-white text-lg"></span>
-                        </div>
-                    </div>
-
-                    <button type="button" id="new-order-btn" data-i18n="conf_reset" class="px-6 py-3 rounded-full border border-zinc-700 hover:border-white text-zinc-300 hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors">
-                        Nouvelle commande
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =================================================================
-         LOCAL ADMIN DASHBOARD MODAL (PIN PROTECTED: DEFAULT 1234)
-    ================================================================== -->
-    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md overflow-y-auto p-4 sm:p-6">
-        <div class="max-w-5xl mx-auto my-6 bg-obsidian-900 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden">
-            <!-- Top Bar -->
-            <div class="px-6 py-5 bg-obsidian-950 border-b border-zinc-800 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-display font-bold">R</div>
-                    <div>
-                        <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
-                            <span>Roosle Studio — Espace Commandes Local</span>
-                            <span id="admin-total-count" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-xs font-mono">0</span>
-                        </h3>
-                        <p class="text-xs text-zinc-400">Réception locale (navigateur) + export CSV/JSON & relais externe</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeAdminModal()" aria-label="Fermer" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- PIN Lock Screen -->
-            <div id="admin-lock-screen" class="p-8 sm:p-14 text-center max-w-md mx-auto">
-                <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white mx-auto mb-5">
-                    <i data-lucide="lock" class="w-6 h-6"></i>
-                </div>
-                <h4 class="font-display text-2xl font-bold text-white">Accès Propriétaire</h4>
-                <p class="text-zinc-400 text-sm mt-2">Entrez votre code PIN pour voir les commandes reçues (PIN par défaut : <span class="text-white font-mono font-bold">1234</span>).</p>
-                <form id="admin-pin-form" class="mt-6 space-y-4">
-                    <input type="password" id="admin-pin-input" maxlength="8" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-2xl bg-obsidian-950 border border-zinc-700 focus:border-white rounded-xl px-4 py-3.5 text-white outline-none">
-                    <p id="admin-pin-error" class="hidden text-xs text-white bg-zinc-800 border border-zinc-600 rounded-lg py-2 px-3">Code PIN incorrect.</p>
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs uppercase tracking-wider transition-all">
-                        Déverrouiller l'Espace
-                    </button>
-                </form>
-            </div>
-
-            <!-- Unlocked Admin Workspace -->
-            <div id="admin-workspace" class="hidden p-6 sm:p-8 space-y-8">
-                <!-- Action Toolbar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-zinc-800">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="exportOrdersCSV()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-2 transition-colors">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>Exporter CSV (Excel)</span>
-                        </button>
-                        <button type="button" onclick="exportOrdersJSON()" class="px-4 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-700 hover:border-white text-white font-semibold text-xs flex items-center gap-2 transition-colors">
-                            <i data-lucide="file-code" class="w-4 h-4"></i>
-                            <span>Exporter JSON</span>
-                        </button>
-                        <button type="button" onclick="toggleAdminSettings()" class="px-4 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-700 hover:border-white text-zinc-300 hover:text-white font-semibold text-xs flex items-center gap-2 transition-colors">
-                            <i data-lucide="settings" class="w-4 h-4"></i>
-                            <span>Paramètres (PIN & Relais Web/WhatsApp)</span>
-                        </button>
-                    </div>
-                    <button type="button" onclick="lockAdmin()" class="px-3.5 py-2 rounded-xl text-xs text-zinc-400 hover:text-white border border-zinc-800 flex items-center gap-1.5">
-                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                        <span>Verrouiller</span>
-                    </button>
-                </div>
-
-                <!-- Collapsible Settings Panel (Change PIN + External Webhook / WhatsApp for GitHub Pages) -->
-                <div id="admin-settings-panel" class="hidden p-6 rounded-2xl bg-obsidian-950 border border-zinc-800 space-y-5">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <h5 class="font-display text-base font-bold text-white">Configuration de Réception & Sécurité</h5>
-                            <p class="text-xs text-zinc-400 mt-1">
-                                Sur GitHub Pages, les commandes sont toujours enregistrées ici en local. Ajoutez ci-dessous un Webhook (Formspree / Web3Forms) ou votre numéro WhatsApp pour aussi recevoir chaque commande à distance.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Nouveau Code PIN Admin</label>
-                            <input type="text" id="setting-new-pin" maxlength="8" placeholder="1234" class="w-full bg-obsidian-900 border border-zinc-700 focus:border-white rounded-xl px-3.5 py-2.5 text-white text-sm font-mono outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">URL Webhook (Formspree / Make)</label>
-                            <input type="url" id="setting-webhook-url" placeholder="https://formspree.io/f/xxxxxx" class="w-full bg-obsidian-900 border border-zinc-700 focus:border-white rounded-xl px-3.5 py-2.5 text-white text-sm outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">WhatsApp (format international)</label>
-                            <input type="text" id="setting-whatsapp" placeholder="213550000000" class="w-full bg-obsidian-900 border border-zinc-700 focus:border-white rounded-xl px-3.5 py-2.5 text-white text-sm outline-none">
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between gap-3 pt-2">
-                        <span id="settings-saved-msg" class="text-xs text-white opacity-0 transition-opacity">Paramètres enregistrés avec succès.</span>
-                        <button type="button" onclick="saveAdminSettings()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs uppercase tracking-wider">
-                            Enregistrer la configuration
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Summary Stats -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-zinc-800">
-                        <span class="text-xs text-zinc-400 block">Total Commandes</span>
-                        <span id="stat-orders-total" class="font-display text-2xl font-bold text-white mt-1 block">0</span>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-zinc-800">
-                        <span class="text-xs text-zinc-400 block">Nouvelles</span>
-                        <span id="stat-orders-new" class="font-display text-2xl font-bold text-white mt-1 block">0</span>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-zinc-800">
-                        <span class="text-xs text-zinc-400 block">En cours</span>
-                        <span id="stat-orders-progress" class="font-display text-2xl font-bold text-white mt-1 block">0</span>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-zinc-800">
-                        <span class="text-xs text-zinc-400 block">Chiffre d'affaires</span>
-                        <span id="stat-orders-revenue" class="font-display text-2xl font-bold text-white mt-1 block">0 €</span>
-                    </div>
-                </div>
-
-                <!-- Orders List -->
-                <div id="admin-orders-list" class="space-y-4">
-                    <!-- Orders injected dynamically -->
-                </div>
-            </div>
-        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="openAdminBtn" data-i18n="adminBtn">
+          Espace Admin
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- =================================================================
-         FOOTER
-    ================================================================== -->
-    <footer class="bg-obsidian-950 border-t border-zinc-800/80 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center font-display font-bold">R</div>
-                <span class="font-display font-bold text-white tracking-tight">ROOSLE STUDIO</span>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge" data-i18n="heroBadge">Studio Digital • Tarifs Clairs</div>
+          <h1>
+            <span data-i18n="heroTitle1">Donnez une image forte avec</span>
+            <span class="gradient-text" data-i18n="heroTitle2">Roosle Studio</span>
+          </h1>
+          <p data-i18n="heroDesc">
+            Création de sites web modernes à 150 €, conception de logos et visuels publicitaires à 80 €. Rapide, soigné et sans frais cachés.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#commander" class="btn btn-primary" data-i18n="ctaOrder">Commander un projet</a>
+            <a href="#tarifs" class="btn btn-ghost" data-i18n="ctaPricing">Voir les tarifs</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <strong>150 €</strong>
+              <span data-i18n="statWeb">Site Web Complet</span>
             </div>
-            <p data-i18n="footer_copy" class="text-xs text-zinc-500 text-center">
-                © 2026 Roosle Studio — Agence Informatique, Sites Web, Logos & Publicité à Prix Fixes.
-            </p>
-            <div class="flex items-center gap-4 text-xs text-zinc-400">
-                <span>contact@rooslestudio.com</span>
-                <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-colors">
-                    <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="admin_btn">Espace Admin / Commandes</span>
-                    <span id="footer-admin-badge" class="ml-1 px-1.5 py-0.2 rounded-full bg-white text-black text-[10px] font-bold">0</span>
-                </button>
+            <div class="stat-box">
+              <strong>80 €</strong>
+              <span data-i18n="statLogo">Logo & Publicité</span>
             </div>
+            <div class="stat-box">
+              <strong>48h – 7j</strong>
+              <span data-i18n="statDelay">Délai de livraison</span>
+            </div>
+          </div>
         </div>
-    </footer>
 
-    <!-- =================================================================
-         MULTI-LANGUAGE ENGINE (FR / EN / AR / KAB) & PRICING LOGIC
-    ================================================================== -->
-    <script>
-        lucide.createIcons();
+        <div class="showcase-card">
+          <div class="showcase-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span style="font-size:0.8rem; color:var(--muted);" data-i18n="showcaseLabel">Offres Directes</span>
+          </div>
+          <div class="offer-mini">
+            <div class="offer-item">
+              <div>
+                <h3 data-i18n="miniWebTitle">Création Site Web</h3>
+                <p data-i18n="miniWebDesc">Vitrine moderne, responsive et prêt à publier</p>
+              </div>
+              <div class="price-pill">150 €</div>
+            </div>
+            <div class="offer-item">
+              <div>
+                <h3 data-i18n="miniLogoTitle">Logos & Publicité</h3>
+                <p data-i18n="miniLogoDesc">Identité visuelle, affiches et bannières pubs</p>
+              </div>
+              <div class="price-pill">80 €</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        // 1. COMPLETE TRANSLATION DICTIONARY (FR, EN, AR, KAB)
-        const translations = {
-            fr: {
-                brand_tagline: "Web • Logos • Pub",
-                nav_services: "Services",
-                nav_pricing: "Prix Fixes",
-                nav_portfolio: "Réalisations",
-                nav_order: "Commander",
-                nav_cta: "Voir les Tarifs",
-                admin_btn: "Espace Admin / Commandes",
-                hero_badge: "Studio Informatique & Créatif • 80 € Logos & Pub • 150 € Sites Web",
-                hero_title: "Sites Web à 150 €, Logos & Publicité à 80 €.",
-                hero_subtitle: "Roosle Studio conçoit votre identité de marque (80 €), lance vos campagnes publicitaires (80 €) et développe votre site internet complet (150 €) sans frais cachés.",
-                hero_cta_primary: "Découvrir nos Prix Fixes",
-                hero_cta_secondary: "Voir nos Réalisations",
-                stat_hidden: "De frais cachés",
-                stat_delivery: "Livraison rapide garantie",
-                stat_ownership: "Fichiers sources inclus",
-                stat_support: "FR • EN • عربي • KAB",
-                services_eyebrow: "Notre Savoir-Faire",
-                services_title: "Trois pôles d'expertise digitale.",
-                pillar_logo_title: "Logos & Identité — 80 €",
-                pillar_logo_desc: "Création de logos vectoriels mémorables, typographies sur-mesure et chartes graphiques complètes au tarif fixe de 80 €.",
-                pillar_web_title: "Création de Sites Web — 150 €",
-                pillar_web_desc: "Sites vitrines modernes, landing pages et boutiques e-commerce ultra-rapides, 100% responsives et optimisés SEO à 150 € fixe.",
-                pillar_ads_title: "Publicité & Social Ads — 80 €",
-                pillar_ads_desc: "Conception d'affiches publicitaires, bannières sponsorisées, vidéos courtes et campagnes Meta / TikTok / Google à 80 € fixe.",
-                pricing_eyebrow: "Transparence Totale",
-                pricing_title: "80 € Logos & Pub • 150 € Sites Web",
-                pricing_subtitle: "Tarifs uniques et fixes : 80 € pour tout pack Logo ou Publicité, 150 € pour tout site web.",
-                filter_all: "Tous les Packs",
-                filter_logo: "Logos (80 €)",
-                filter_web: "Sites Web (150 €)",
-                filter_ads: "Publicité (80 €)",
-                pack_cta: "Commander ce pack",
-                pack_fixed_badge: "PRIX FIXE",
-                portfolio_eyebrow: "Portfolio",
-                portfolio_title: "Dernières Réalisations",
-                portfolio_subtitle: "Aperçu de nos créations graphiques, plateformes web et campagnes publicitaires conçues pour nos clients.",
-                order_eyebrow: "Démarrer Maintenant",
-                order_title: "Commander votre Projet",
-                order_subtitle: "Sélectionnez votre pack à prix fixe (80 € ou 150 €) et recevez votre confirmation immédiate.",
-                form_label_pack: "1. Pack choisi (Prix Fixe) *",
-                form_label_name: "2. Nom / Entreprise *",
-                form_label_contact: "3. Email ou WhatsApp *",
-                form_label_brief: "4. Détails du projet (Nom du logo, style souhaité, lien...)",
-                form_total_label: "Tarif Fixe Garanti",
-                form_error: "Veuillez renseigner votre nom et votre email ou numéro WhatsApp.",
-                form_submit: "Valider ma Commande",
-                conf_badge: "Commande Enregistrée",
-                conf_title: "Merci ! Votre projet est lancé.",
-                conf_desc: "Votre commande est enregistrée dans notre système et un chef de projet Roosle Studio vous contactera très rapidement.",
-                conf_ref: "Référence :",
-                conf_client: "Client :",
-                conf_pack: "Pack :",
-                conf_price: "Prix Fixe :",
-                conf_reset: "Nouvelle commande",
-                footer_copy: "© 2026 Roosle Studio — Agence Informatique, Sites Web (150 €), Logos & Publicité (80 €)."
-            },
-            en: {
-                brand_tagline: "Web • Logos • Ads",
-                nav_services: "Services",
-                nav_pricing: "Fixed Prices",
-                nav_portfolio: "Portfolio",
-                nav_order: "Order Now",
-                nav_cta: "View Pricing",
-                admin_btn: "Admin / Orders",
-                hero_badge: "IT & Creative Studio • €80 Logos & Ads • €150 Websites",
-                hero_title: "Websites at €150, Logos & Digital Ads at €80.",
-                hero_subtitle: "Roosle Studio crafts your brand identity (€80), launches your ad campaigns (€80), and builds your complete website (€150) with zero hidden fees.",
-                hero_cta_primary: "Explore Fixed Prices",
-                hero_cta_secondary: "View Our Work",
-                stat_hidden: "Hidden fees",
-                stat_delivery: "Fast guaranteed delivery",
-                stat_ownership: "Full source files included",
-                stat_support: "FR • EN • عربي • KAB",
-                services_eyebrow: "Our Expertise",
-                services_title: "Three digital powerhouses.",
-                pillar_logo_title: "Logos & Identity — €80",
-                pillar_logo_desc: "Memorable vector logos, custom typography, and complete brand guidelines at a flat €80 fixed price.",
-                pillar_web_title: "Website Development — €150",
-                pillar_web_desc: "Modern business websites, landing pages, and fast e-commerce stores—100% mobile-responsive and SEO-ready for €150 flat.",
-                pillar_ads_title: "Advertising & Ads — €80",
-                pillar_ads_desc: "High-impact ad creatives, sponsored banners, short promo videos, and Meta / TikTok / Google ad campaigns at €80 flat.",
-                pricing_eyebrow: "Full Transparency",
-                pricing_title: "€80 Logos & Ads • €150 Websites",
-                pricing_subtitle: "Simple flat rates: €80 for every Logo or Advertising package, €150 for every Website.",
-                filter_all: "All Packages",
-                filter_logo: "Logos (€80)",
-                filter_web: "Websites (€150)",
-                filter_ads: "Ads (€80)",
-                pack_cta: "Order This Package",
-                pack_fixed_badge: "FIXED PRICE",
-                portfolio_eyebrow: "Portfolio",
-                portfolio_title: "Recent Projects",
-                portfolio_subtitle: "A selection of brand identities, web platforms, and ad campaigns created for our clients.",
-                order_eyebrow: "Start Today",
-                order_title: "Order Your Project",
-                order_subtitle: "Select your fixed-price package (€80 or €150) and receive instant confirmation.",
-                form_label_pack: "1. Selected Package (Fixed Price) *",
-                form_label_name: "2. Name / Company *",
-                form_label_contact: "3. Email or WhatsApp *",
-                form_label_brief: "4. Project Brief (Brand name, style preferences, links...)",
-                form_total_label: "Guaranteed Fixed Price",
-                form_error: "Please enter your name and email or WhatsApp number.",
-                form_submit: "Confirm My Order",
-                conf_badge: "Order Confirmed",
-                conf_title: "Thank you! Your project is underway.",
-                conf_desc: "Your order has been saved and a Roosle Studio project manager will reach out shortly.",
-                conf_ref: "Reference:",
-                conf_client: "Client:",
-                conf_pack: "Package:",
-                conf_price: "Fixed Price:",
-                conf_reset: "Place another order",
-                footer_copy: "© 2026 Roosle Studio — IT Agency, Websites (€150), Logos & Ads (€80)."
-            },
-            ar: {
-                brand_tagline: "مواقع • شعارات • إعلانات",
-                nav_services: "خدماتنا",
-                nav_pricing: "أسعار ثابتة",
-                nav_portfolio: "أعمالنا",
-                nav_order: "اطلب الآن",
-                nav_cta: "عرض الأسعار",
-                admin_btn: "لوحة الطلبات",
-                hero_badge: "استوديو رقمي • الشعارات والإعلانات 80 € • المواقع 150 €",
-                hero_title: "مواقع إلكترونية بـ 150 €، شعارات وإعلانات بـ 80 €.",
-                hero_subtitle: "يصمم Roosle Studio هويتك البصرية (80 €)، ويطلق حملاتك الإعلانية (80 €)، ويطور موقعك الإلكتروني المتكامل (150 €) بدون أي رسوم خفية.",
-                hero_cta_primary: "اكتشف الأسعار الثابتة",
-                hero_cta_secondary: "شاهد أعمالنا",
-                stat_hidden: "رسوم خفية",
-                stat_delivery: "تسليم سريع ومضمون",
-                stat_ownership: "ملفات المصدر كاملة",
-                stat_support: "FR • EN • عربي • KAB",
-                services_eyebrow: "خبراتنا",
-                services_title: "ثلاثة مجالات للإبداع الرقمي.",
-                pillar_logo_title: "الشعارات والهوية — 80 €",
-                pillar_logo_desc: "تصميم شعارات احترافية بصيغة فيكتور وهويات بصرية متكاملة بسعر ثابت قدره 80 €.",
-                pillar_web_title: "تطوير المواقع — 150 €",
-                pillar_web_desc: "مواقع تعريفية عصرية، صفحات هبوط ومتاجر إلكترونية سريعة ومتجاوبة مع الجوال بسعر ثابت 150 €.",
-                pillar_ads_title: "الإعلانات الرقمية — 80 €",
-                pillar_ads_desc: "تصميم بوسترات إعلانية، بنرات ممولة وفيديوهات قصيرة لحملات Meta و TikTok و Google بسعر ثابت 80 €.",
-                pricing_eyebrow: "شفافية كاملة",
-                pricing_title: "80 € للشعارات والإعلانات • 150 € للمواقع",
-                pricing_subtitle: "أسعار ثابتة وواضحة: 80 € لأي باقة شعار أو إعلان، و 150 € لأي موقع إلكتروني.",
-                filter_all: "جميع الباقات",
-                filter_logo: "الشعارات (80 €)",
-                filter_web: "المواقع (150 €)",
-                filter_ads: "الإعلانات (80 €)",
-                pack_cta: "اطلب هذه الباقة",
-                pack_fixed_badge: "سعر ثابت",
-                portfolio_eyebrow: "معرض الأعمال",
-                portfolio_title: "أحدث مشاريعنا",
-                portfolio_subtitle: "نماذج من الشعارات والمواقع الإلكترونية والحملات الإعلانية التي نفذناها لعملائنا.",
-                order_eyebrow: "ابدأ مشروعك",
-                order_title: "اطلب مشروعك الآن",
-                order_subtitle: "اختر الباقة ذات السعر الثابت (80 € أو 150 €) واحصل على تأكيد فوري.",
-                form_label_pack: "1. الباقة المختارة (سعر ثابت) *",
-                form_label_name: "2. الاسم أو اسم الشركة *",
-                form_label_contact: "3. البريد الإلكتروني أو واتساب *",
-                form_label_brief: "4. تفاصيل المشروع (اسم الشعار، الألوان المفضلة...)",
-                form_total_label: "السعر الثابت المضمون",
-                form_error: "يرجى إدخال الاسم والبريد الإلكتروني أو رقم الواتساب.",
-                form_submit: "تأكيد الطلب",
-                conf_badge: "تم تسجيل الطلب",
-                conf_title: "شكراً لك! تم إطلاق مشروعك.",
-                conf_desc: "تم حفظ طلبك بنجاح وسيتواصل معك فريق Roosle Studio في أقرب وقت.",
-                conf_ref: "رقم المرجع:",
-                conf_client: "العميل:",
-                conf_pack: "الباقة:",
-                conf_price: "السعر الثابت:",
-                conf_reset: "طلب جديد",
-                footer_copy: "© 2026 Roosle Studio — وكالة برمجة، مواقع إلكترونية (150 €)، شعارات وإعلانات (80 €)."
-            },
-            kab: {
-                brand_tagline: "Ismlen • Iluguten • Adellel",
-                nav_services: "Imeẓla",
-                nav_pricing: "Atigen Usbiḍen",
-                nav_portfolio: "Ayen Nexdem",
-                nav_order: "Suter Tura",
-                nav_cta: "Wali Atigen",
-                admin_btn: "Tallunt n Yisutar",
-                hero_badge: "Axxam n Tsenselkimt • 80 € Iluguten & Adellel • 150 € Ismlen Web",
-                hero_title: "Ismlen Web s 150 €, Iluguten & Adellel s 80 €.",
-                hero_subtitle: "Roosle Studio yettheggi-d tamagit-ik (80 €), itteg adellel umḍin (80 €), yerna yebennu asmel-ik web s tɣara tameqqrant (150 €) war leɣrama yeffren.",
-                hero_cta_primary: "Wali Atigen-nneɣ Usbiḍen",
-                hero_cta_secondary: "Wali Ayen Nexdem",
-                stat_hidden: "Leɣrama yeffren",
-                stat_delivery: "Asiweḍ s tɣawla",
-                stat_ownership: "Ifuyla iẓuran llan",
-                stat_support: "FR • EN • عربي • KAB",
-                services_eyebrow: "Tamussni-nneɣ",
-                services_title: "Krad n yiḥricen n usnulfu umḍin.",
-                pillar_logo_title: "Iluguten & Tamagit — 80 €",
-                pillar_logo_desc: "Asnulfu n yiluguten itraren d tugniwin n tnezzut s watig usbiḍ n 80 €.",
-                pillar_web_title: "Asnulfu n Yismlen Web — 150 €",
-                pillar_web_desc: "Ismlen web itraren d tḥuna n Internet i yetteddun s tɣawla deg tilifun akked uselkim s 150 €.",
-                pillar_ads_title: "Adellel & Social Ads — 80 €",
-                pillar_ads_desc: "Asnulfu n tugniwin n udellel, tividyutin d yizen i Facebook, Instagram, TikTok akked Google s 80 €.",
-                pricing_eyebrow: "Tafrawant Tummidt",
-                pricing_title: "80 € Iluguten & Adellel • 150 € Ismlen Web",
-                pricing_subtitle: "Atigen usbiḍen : 80 € i yal tawacult n ulugu neɣ n udellel, 150 € i yal asmel web.",
-                filter_all: "Akk Tiwaculin",
-                filter_logo: "Iluguten (80 €)",
-                filter_web: "Ismlen Web (150 €)",
-                filter_ads: "Adellel (80 €)",
-                pack_cta: "Suter tawacult-agi",
-                pack_fixed_badge: "ATIG USBIḌ",
-                portfolio_eyebrow: "Tiɣbula",
-                portfolio_title: "Imahilen Ineggura",
-                portfolio_subtitle: "Kra seg yiluguten, ismlen web d yidellilen i nexdem i yimsaɣen-nneɣ.",
-                order_eyebrow: "Bdu Tura",
-                order_title: "Suter Asenfar-ik",
-                order_subtitle: "Fren tawacult s watig usbiḍ (80 € neɣ 150 €), ad ak-d-nerr s uqbel s tɣawla.",
-                form_label_pack: "1. Tawacult yettwafren (Atig Usbiḍ) *",
-                form_label_name: "2. Isem-ik / Takebbanit *",
-                form_label_contact: "3. Imayl neɣ WhatsApp *",
-                form_label_brief: "4. Talqayt n usenfar (Isem n ulugu, initen, aseɣwen...)",
-                form_total_label: "Atig Usbiḍ Uḍmin",
-                form_error: "Ttxil-k aru isem-ik akked yimayl neɣ uṭṭun n WhatsApp.",
-                form_submit: "Sentem Asuter-iw",
-                conf_badge: "Asuter Yettwakles",
-                conf_title: "Tanemmirt! Asenfar-ik yebda.",
-                conf_desc: "Asuter-ik yettwakles, amḍebber n Roosle Studio ad k-id-yessiwel s tɣawla.",
-                conf_ref: "Tawelha :",
-                conf_client: "Amsaɣ :",
-                conf_pack: "Tawacult :",
-                conf_price: "Atig Usbiḍ :",
-                conf_reset: "Asuter amaynut",
-                footer_copy: "© 2026 Roosle Studio — Axxam n Tsenselkimt, Ismlen Web (150 €), Iluguten & Adellel (80 €)."
-            }
-        };
+    <!-- Services & Tarifs -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span data-i18n="secServicesTag">Services & Tarifs</span>
+          <h2 id="tarifs" data-i18n="secServicesTitle">Deux formules simples et transparentes</h2>
+          <p data-i18n="secServicesDesc">Choisissez l'offre adaptée à votre projet. Chaque tarif est fixe et annoncé à l'avance.</p>
+        </div>
 
-        // 2. FIXED-PRICE PACKAGES DATA (80 € LOGOS & ADS, 150 € WEBSITES)
-        const packagesData = [
-            {
-                id: 'logo-essentiel',
-                category: 'logo',
-                price: '80 €',
-                numericPrice: 80,
-                featured: false,
-                titles: {
-                    fr: 'Pack Logo Essentiel',
-                    en: 'Essential Logo Pack',
-                    ar: 'باقة الشعار الأساسية',
-                    kab: 'Tawacult n Ulugu Amenzu'
-                },
-                descs: {
-                    fr: 'Idéal pour lancer votre marque avec une identité propre et professionnelle.',
-                    en: 'Ideal to launch your brand with a clean, professional visual mark.',
-                    ar: 'مثالية لإطلاق علامتك التجارية بهوية نظيفة واحترافية.',
-                    kab: 'Iwakken ad tebduḍ tnezzut-ik s ulugu zeddigen.'
-                },
-                features: {
-                    fr: ['2 propositions de logo uniques', 'Fichiers HD (PNG, JPG, SVG Vectoriel)', 'Version Noir, Blanc & Couleur', 'Livraison sous 48h'],
-                    en: ['2 unique logo concepts', 'HD Files (PNG, JPG, Vector SVG)', 'Black, White & Color versions', '48h delivery'],
-                    ar: ['نموذجان فريدان للشعار', 'ملفات عالية الدقة (PNG, SVG)', 'نسخ بالأبيض والأسود والألوان', 'تسليم خلال 48 ساعة'],
-                    kab: ['2 n yiluguten imaynuten', 'Ifuyla HD (PNG, JPG, SVG)', 'S uberkan, amellal & initen', 'Asiweḍ deg 48h']
-                }
-            },
-            {
-                id: 'logo-brandkit',
-                category: 'logo',
-                price: '80 €',
-                numericPrice: 80,
-                featured: true,
-                titles: {
-                    fr: 'Pack Identité Complète',
-                    en: 'Full Brand Identity Pack',
-                    ar: 'باقة الهوية البصرية المتكاملة',
-                    kab: 'Tawacult n Tmagit Tummidt'
-                },
-                descs: {
-                    fr: 'Logo sur-mesure + charte graphique + kit réseaux sociaux prêt à publier.',
-                    en: 'Custom logo + brand guidelines + ready-to-post social media kit.',
-                    ar: 'شعار مخصص + دليل الهوية البصرية + طقم منصات التواصل الاجتماعي.',
-                    kab: 'Alugu + azamul n yiniten + tugniwin i yizeḍwa inmettiyen.'
-                },
-                features: {
-                    fr: ['4 concepts de logo + retouches illimitées', 'Charte graphique (Palette & Typographie)', 'Bannières & avatars Instagram / LinkedIn', 'Carte de visite prête à imprimer'],
-                    en: ['4 logo concepts + unlimited revisions', 'Brand book (Colors & Fonts)', 'Instagram / LinkedIn banners & avatars', 'Print-ready business card design'],
-                    ar: ['4 نماذج شعار + تعديلات غير محدودة', 'دليل الألوان والخطوط', 'أغلفة وصور حسابات التواصل الاجتماعي', 'تصميم بطاقة عمل جاهزة للطباعة'],
-                    kab: ['4 n yiluguten + ibeddilen war tilist', 'Adlis n yiniten d tira', 'Tugniwin i Instagram / LinkedIn', 'Takarḍa n tnezzut i usiggez']
-                }
-            },
-            {
-                id: 'web-vitrine',
-                category: 'web',
-                price: '150 €',
-                numericPrice: 150,
-                featured: true,
-                titles: {
-                    fr: 'Site Web Vitrine Pro',
-                    en: 'Pro Business Website',
-                    ar: 'موقع إلكتروني تعريفي احترافي',
-                    kab: 'Asmel Web Asaduran'
-                },
-                descs: {
-                    fr: 'Un site moderne jusqu’à 5 pages pour présenter votre activité et convertir vos visiteurs.',
-                    en: 'A modern up to 5-page website designed to showcase your business and convert leads.',
-                    ar: 'موقع عصري يصل إلى 5 صفحات لعرض خدماتك وجذب العملاء.',
-                    kab: 'Asmel atrar alamma d 5 n yisebtaren i uskan n uxeddim-ik.'
-                },
-                features: {
-                    fr: ['Design moderne 100% Mobile & Tablette', 'Jusqu’à 5 pages + Formulaire de contact', 'Optimisation vitesse & référencement SEO', 'Livraison clé en main en 5 jours'],
-                    en: ['Modern 100% Mobile & Tablet design', 'Up to 5 pages + Contact form', 'Speed & SEO optimization included', 'Turnkey delivery in 5 days'],
-                    ar: ['تصميم متجاوب 100% مع الجوال', 'حتى 5 صفحات + نموذج تواصل', 'تحسين السرعة ومحركات البحث SEO', 'تسليم جاهز خلال 5 أيام'],
-                    kab: ['Asnefli 100% i tilifun d uselkim', 'Alamma d 5 n yisebtaren + anermis', 'Aseggem n tɣawla & SEO', 'Asiweḍ deg 5 n wussan']
-                }
-            },
-            {
-                id: 'web-ecommerce',
-                category: 'web',
-                price: '150 €',
-                numericPrice: 150,
-                featured: false,
-                titles: {
-                    fr: 'Site E-Commerce & Paiement',
-                    en: 'E-Commerce Store & Checkout',
-                    ar: 'متجر إلكتروني متكامل',
-                    kab: 'Taḥanut n Internet & Axelleṣ'
-                },
-                descs: {
-                    fr: 'Vendez vos produits en ligne 24h/24 avec gestion des commandes et paiement sécurisé.',
-                    en: 'Sell your products online 24/7 with order management and secure checkout.',
-                    ar: 'بع منتجاتك عبر الإنترنت على مدار الساعة مع إدارة الطلبات والدفع الآمن.',
-                    kab: 'Zzenz sselɛa-k di Internet 24h/24 s uxelleṣ uḍmin.'
-                },
-                features: {
-                    fr: ['Boutique complète + Catalogue produits', 'Paiement Carte Bancaire / PayPal / COD', 'Tableau de bord gestion des stocks', 'Formation prise en main incluse'],
-                    en: ['Full online store + Product catalog', 'Card / PayPal / Cash-on-Delivery setup', 'Inventory & order dashboard', '1-on-1 handover training included'],
-                    ar: ['متجر متكامل + كتالوج منتجات', 'تفعيل الدفع بالبطاقة أو عند الاستلام', 'لوحة تحكم لإدارة المخزون والطلبات', 'تدريب شامل على إدارة المتجر'],
-                    kab: ['Taḥanut tummidt + umuɣ n sselɛa', 'Axelleṣ s takarḍa neɣ mi ara tawweḍ', 'Tafelwit i usefrek n sselɛa', 'Aselmed n useqdec yella']
-                }
-            },
-            {
-                id: 'ads-pack-visuels',
-                category: 'ads',
-                price: '80 €',
-                numericPrice: 80,
-                featured: false,
-                titles: {
-                    fr: 'Pack Publicité & Affiches',
-                    en: 'Ad Creatives & Posters Pack',
-                    ar: 'باقة التصاميم الإعلانية',
-                    kab: 'Tawacult n Tugniwin n Udellel'
-                },
-                descs: {
-                    fr: 'Des visuels percutants pour booster vos ventes sur Instagram, Facebook, TikTok et Google.',
-                    en: 'Scroll-stopping ad visuals engineered to boost sales on Meta, TikTok & Google.',
-                    ar: 'تصاميم إعلانية جذابة لزيادة مبيعاتك على إنستغرام وفيسبوك وتيك توك.',
-                    kab: 'Tugniwin i ijebbden tamuɣli deg Instagram, Facebook d TikTok.'
-                },
-                features: {
-                    fr: ['6 créations publicitaires haute conversion', 'Formats Carré, Story (9:16) & Bannière', 'Rédaction des accroches marketing (Copy)', 'Livraison sous 72h'],
-                    en: ['6 high-converting ad creatives', 'Square, Story (9:16) & Banner sizes', 'Ad copywriting headlines included', '72h delivery'],
-                    ar: ['6 تصاميم إعلانية عالية التحويل', 'مقاسات البوست والستوري والبنرات', 'كتابة نصوص إعلانية تسويقية', 'تسليم خلال 72 ساعة'],
-                    kab: ['6 n tugniwin n udellel s tɣara', 'Talɣa Story (9:16), Post & Bannière', 'Tira n yiznan n udellel', 'Asiweḍ deg 72h']
-                }
-            },
-            {
-                id: 'ads-campagne-pro',
-                category: 'ads',
-                price: '80 €',
-                numericPrice: 80,
-                featured: false,
-                titles: {
-                    fr: 'Campagne Pub & Vidéo Ads',
-                    en: 'Full Ad Campaign & Video',
-                    ar: 'حملة إعلانية متكاملة + فيديو',
-                    kab: 'Taḥemla n Udellel & Vidyu'
-                },
-                descs: {
-                    fr: 'Création vidéo publicitaire dynamique + configuration complète de vos campagnes sponsorisées.',
-                    en: 'Dynamic promo video creation + complete setup of your sponsored ad campaigns.',
-                    ar: 'إنتاج فيديو إعلاني احترافي + إعداد كامل لحملاتك الممولة.',
-                    kab: 'Asnulfu n tvidyut n udellel + aheggi n tḥemla-k di Internet.'
-                },
-                features: {
-                    fr: ['2 Vidéos Publicitaires montées (Reels/TikTok)', '4 Visuels sponsorisés A/B Testing', 'Paramétrage Pixel & Ciblage audience', 'Rapport de performance inclus'],
-                    en: ['2 Edited Promo Videos (Reels/TikTok)', '4 A/B Testing ad creatives', 'Pixel & audience targeting setup', 'Performance report included'],
-                    ar: ['2 فيديو إعلاني احترافي (Reels/TikTok)', '4 تصاميم لاختبار الأداء', 'ضبط البكسل واستهداف الجمهور بدقة', 'تقرير أداء مفصل'],
-                    kab: ['2 n tvidyutin n udellel (Reels/TikTok)', '4 n tugniwin i uɛraḍ', 'Aheggi n Pixel d ufran n yimsaɣen', 'Aneqqis n yigmaḍ yella']
-                }
-            }
-        ];
+        <div class="cards-2">
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="portfolio-tag" data-i18n="tagWeb">Développement Web</span>
+                <h3 data-i18n="cardWebTitle">Site Web Professionnel</h3>
+              </div>
+              <div class="price-big">150 €</div>
+            </div>
+            <p style="color:var(--muted);" data-i18n="cardWebDesc">
+              Idéal pour présenter votre activité, vos services et recevoir des demandes de clients.
+            </p>
+            <ul class="feature-list">
+              <li data-i18n="webF1">Design moderne adapté mobile & ordinateur</li>
+              <li data-i18n="webF2">Sections claires : présentation, offres, contact</li>
+              <li data-i18n="webF3">Code propre prêt pour GitHub Pages ou hébergeur</li>
+              <li data-i18n="webF4">Révisions incluses avant livraison finale</li>
+            </ul>
+            <a href="#commander" class="btn btn-primary" onclick="selectService('Site Web (150 €)')" data-i18n="orderWebBtn">
+              Choisir Site Web — 150 €
+            </a>
+          </article>
 
-        // 3. PORTFOLIO ITEMS DATA
-        const portfolioData = [
-            {
-                tag: { fr: 'Logo & Identité', en: 'Logo & Brand', ar: 'شعار وهوية', kab: 'Alugu & Tamagit' },
-                title: 'KRONOS TECH',
-                desc: {
-                    fr: 'Identité visuelle minimaliste noir & argent pour une startup cybersécurité.',
-                    en: 'Minimalist black & silver brand identity for a cybersecurity startup.',
-                    ar: 'هوية بصرية بالأسود والفضي لشركة ناشئة في الأمن السيبراني.',
-                    kab: 'Tamagit taberkant d tfeṭṭit i tkebbanit n tsenselkimt.'
-                },
-                icon: 'hexagon'
-            },
-            {
-                tag: { fr: 'Site Web E-Commerce', en: 'E-Commerce Web', ar: 'متجر إلكتروني', kab: 'Asmel Web' },
-                title: 'ATELIER NUMIDIA',
-                desc: {
-                    fr: 'Boutique en ligne ultra-rapide multilingue avec paiement intégré.',
-                    en: 'Ultra-fast multilingual online store with seamless checkout.',
-                    ar: 'متجر إلكتروني متعدد اللغات فائق السرعة مع بوابة دفع متكاملة.',
-                    kab: 'Taḥanut n Internet s waṭas n tutlayin d uxelleṣ.'
-                },
-                icon: 'globe'
-            },
-            {
-                tag: { fr: 'Campagne Publicitaire', en: 'Ad Campaign', ar: 'حملة إعلانية', kab: 'Adellel Umḍin' },
-                title: 'VOLT ENERGY ADS',
-                desc: {
-                    fr: 'Série d’affiches et vidéos Reels générant +340% de clics sponsorisés.',
-                    en: 'Series of ad posters and Reels videos driving +340% sponsored CTR.',
-                    ar: 'سلسلة إعلانات وفيديوهات قصيرة حققت زيادة 340% في النقرات.',
-                    kab: 'Tugniwin d tvidyutin i d-yewwin +340% n yimsaɣen.'
-                },
-                icon: 'zap'
-            }
-        ];
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="portfolio-tag" data-i18n="tagDesign">Identité & Pub</span>
+                <h3 data-i18n="cardLogoTitle">Logos & Visuels Publicitaires</h3>
+              </div>
+              <div class="price-big">80 €</div>
+            </div>
+            <p style="color:var(--muted);" data-i18n="cardLogoDesc">
+              Renforcez votre visibilité avec un logo mémorable et des créations prêtes pour vos campagnes.
+            </p>
+            <ul class="feature-list">
+              <li data-i18n="logoF1">Logo original sur fond clair, sombre et transparent</li>
+              <li data-i18n="logoF2">Visuels publicitaires pour réseaux sociaux & promos</li>
+              <li data-i18n="logoF3">Harmonie des couleurs et typographies soignées</li>
+              <li data-i18n="logoF4">Livraison rapide en haute qualité</li>
+            </ul>
+            <a href="#commander" class="btn btn-ghost" onclick="selectService('Logos & Publicité (80 €)')" data-i18n="orderLogoBtn">
+              Choisir Logos & Pub — 80 €
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        let currentLang = 'fr';
-        let currentFilter = 'all';
+    <!-- Projets -->
+    <section id="projets">
+      <div class="container">
+        <div class="section-head">
+          <span data-i18n="secWorkTag">Aperçu</span>
+          <h2 data-i18n="secWorkTitle">Exemples de créations</h2>
+          <p data-i18n="secWorkDesc">Un aperçu du style visuel proposé par Roosle Studio.</p>
+        </div>
 
-        // 4. RENDER PRICING CARDS
-        function renderPricing() {
-            const grid = document.getElementById('pricing-grid');
-            grid.innerHTML = '';
+        <div class="cards-3">
+          <div class="card">
+            <div class="portfolio-preview prev-1">ROOSLE WEB</div>
+            <span class="portfolio-tag">150 €</span>
+            <h3 data-i18n="p1Title">Site Vitrine Agence</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-i18n="p1Desc">
+              Page d'accueil structurée, présentation des offres et formulaire de demande clair.
+            </p>
+          </div>
 
-            const filtered = currentFilter === 'all'
-                ? packagesData
-                : packagesData.filter(p => p.category === currentFilter);
+          <div class="card">
+            <div class="portfolio-preview prev-2">BRAND LOGO</div>
+            <span class="portfolio-tag">80 €</span>
+            <h3 data-i18n="p2Title">Identité de Marque</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-i18n="p2Desc">
+              Emblème minimaliste, déclinaisons et palette cohérente pour votre activité.
+            </p>
+          </div>
 
-            const t = translations[currentLang];
+          <div class="card">
+            <div class="portfolio-preview prev-3">AD CAMPAIGN</div>
+            <span class="portfolio-tag">80 €</span>
+            <h3 data-i18n="p3Title">Affiches & Publicités</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-i18n="p3Desc">
+              Visuels accrocheurs conçus pour mettre en avant vos offres et promotions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            filtered.forEach(pkg => {
-                const card = document.createElement('div');
-                card.className = pkg.featured
-                    ? 'relative p-8 rounded-3xl bg-gradient-to-b from-zinc-800/90 via-obsidian-900 to-obsidian-950 border-2 border-white shadow-2xl shadow-white/5 flex flex-col justify-between'
-                    : 'relative p-8 rounded-3xl bg-obsidian-900 border border-zinc-800 hover:border-zinc-600 transition-all flex flex-col justify-between';
+    <!-- Commande -->
+    <section id="commander">
+      <div class="container">
+        <div class="section-head">
+          <span data-i18n="secOrderTag">Commande</span>
+          <h2 data-i18n="secOrderTitle">Démarrer votre projet</h2>
+          <p data-i18n="secOrderDesc">Remplissez ce formulaire : votre demande est enregistrée et visible dans l'espace admin.</p>
+        </div>
 
-                const featuresHtml = pkg.features[currentLang].map(feat => `
-                    <li class="flex items-start gap-3 text-sm text-zinc-300">
-                        <i data-lucide="check" class="w-4 h-4 text-white shrink-0 mt-0.5"></i>
-                        <span>${feat}</span>
-                    </li>
-                `).join('');
+        <div class="order-box">
+          <form id="orderForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="clientName" data-i18n="lblName">Nom ou entreprise *</label>
+                <input type="text" id="clientName" required placeholder="Ex. Roosle / Mehdi" />
+              </div>
 
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${pkg.featured ? 'bg-white text-black' : 'bg-zinc-800 text-zinc-300'}">
-                                ${t.pack_fixed_badge}
-                            </span>
-                            <span class="font-display text-3xl font-bold text-white">${pkg.price}</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-white">${pkg.titles[currentLang]}</h3>
-                        <p class="text-zinc-400 text-sm mt-2 leading-relaxed">${pkg.descs[currentLang]}</p>
-                        <ul class="mt-6 pt-6 border-t border-zinc-800 space-y-3">
-                            ${featuresHtml}
-                        </ul>
-                    </div>
-                    <button type="button" onclick="selectPackageForOrder('${pkg.id}')" class="mt-8 w-full py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${pkg.featured ? 'bg-white hover:bg-zinc-200 text-black' : 'bg-zinc-800 hover:bg-white text-white hover:text-black'}">
-                        <span>${t.pack_cta}</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                `;
-                grid.appendChild(card);
-            });
+              <div class="field">
+                <label for="clientContact" data-i18n="lblContact">Email ou téléphone *</label>
+                <input type="text" id="clientContact" required placeholder="contact@exemple.com" />
+              </div>
 
-            lucide.createIcons();
+              <div class="field full">
+                <label for="serviceSelect" data-i18n="lblService">Service souhaité *</label>
+                <select id="serviceSelect">
+                  <option value="Site Web (150 €)">Site Web Professionnel — 150 €</option>
+                  <option value="Logos & Publicité (80 €)">Logos & Visuels Publicitaires — 80 €</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="projectNotes" data-i18n="lblNotes">Détails du projet</label>
+                <textarea id="projectNotes" placeholder="Décrivez votre activité, vos couleurs préférées ou vos besoins..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" data-i18n="submitOrder">Envoyer la demande</button>
+            </div>
+
+            <div id="orderSuccess" class="alert success" data-i18n="orderSuccess">
+              Votre demande a bien été enregistrée ! Vous pouvez la consulter dans l'Espace Admin.
+            </div>
+          </form>
+        </div>
+
+        <!-- Espace Admin -->
+        <div id="adminPanel" class="admin-panel">
+          <div class="admin-header">
+            <div>
+              <h3 data-i18n="adminTitle">Tableau de bord des commandes</h3>
+              <p style="color:var(--muted); font-size:0.86rem;" data-i18n="adminSub">
+                Stockage local sur ce navigateur (code PIN actif).
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="clearOrdersBtn" data-i18n="clearOrders">
+                Vider la liste
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="closeAdminBtn" data-i18n="closeAdmin">
+                Fermer
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thClient">Client</th>
+                  <th data-i18n="thContact">Contact</th>
+                  <th data-i18n="thService">Service</th>
+                  <th data-i18n="thNotes">Notes</th>
+                  <th data-i18n="thStatus">Statut</th>
+                  <th data-i18n="thAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal PIN Admin -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 data-i18n="pinTitle">Accès Espace Admin</h3>
+      <p data-i18n="pinDesc">Entrez le code PIN à 4 chiffres pour gérer les commandes.</p>
+      <div class="field">
+        <input type="password" id="pinInput" maxlength="6" placeholder="••••" autocomplete="off" />
+      </div>
+      <div id="pinError" class="error-msg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="cancelPinBtn" data-i18n="cancelBtn">Annuler</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmPinBtn" data-i18n="unlockBtn">Débloquer</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-flex">
+      <div><strong>ROOSLE STUDIO</strong> — <span data-i18n="footerCopy">Web, Logos & Publicité.</span></div>
+      <div data-i18n="footerPrices">Sites Web : 150 € • Logos & Publicité : 80 €</div>
+    </div>
+  </footer>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEY = "roosle_studio_orders_v1";
+
+    const translations = {
+      fr: {
+        brandSub: "Web • Logos • Publicité",
+        navServices: "Services",
+        navPricing: "Tarifs",
+        navWork: "Réalisations",
+        navOrder: "Commander",
+        adminBtn: "Espace Admin",
+        heroBadge: "Studio Digital • Tarifs Clairs",
+        heroTitle1: "Donnez une image forte avec ",
+        heroTitle2: "Roosle Studio",
+        heroDesc: "Création de sites web modernes à 150 €, conception de logos et visuels publicitaires à 80 €. Rapide, soigné et sans frais cachés.",
+        ctaOrder: "Commander un projet",
+        ctaPricing: "Voir les tarifs",
+        statWeb: "Site Web Complet",
+        statLogo: "Logo & Publicité",
+        statDelay: "Délai de livraison",
+        showcaseLabel: "Offres Directes",
+        miniWebTitle: "Création Site Web",
+        miniWebDesc: "Vitrine moderne, responsive et prêt à publier",
+        miniLogoTitle: "Logos & Publicité",
+        miniLogoDesc: "Identité visuelle, affiches et bannières pubs",
+        secServicesTag: "Services & Tarifs",
+        secServicesTitle: "Deux formules simples et transparentes",
+        secServicesDesc: "Choisissez l'offre adaptée à votre projet. Chaque tarif est fixe et annoncé à l'avance.",
+        tagWeb: "Développement Web",
+        cardWebTitle: "Site Web Professionnel",
+        cardWebDesc: "Idéal pour présenter votre activité, vos services et recevoir des demandes de clients.",
+        webF1: "Design moderne adapté mobile & ordinateur",
+        webF2: "Sections claires : présentation, offres, contact",
+        webF3: "Code propre prêt pour GitHub Pages ou hébergeur",
+        webF4: "Révisions incluses avant livraison finale",
+        orderWebBtn: "Choisir Site Web — 150 €",
+        tagDesign: "Identité & Pub",
+        cardLogoTitle: "Logos & Visuels Publicitaires",
+        cardLogoDesc: "Renforcez votre visibilité avec un logo mémorable et des créations prêtes pour vos campagnes.",
+        logoF1: "Logo original sur fond clair, sombre et transparent",
+        logoF2: "Visuels publicitaires pour réseaux sociaux & promos",
+        logoF3: "Harmonie des couleurs et typographies soignées",
+        logoF4: "Livraison rapide en haute qualité",
+        orderLogoBtn: "Choisir Logos & Pub — 80 €",
+        secWorkTag: "Aperçu",
+        secWorkTitle: "Exemples de créations",
+        secWorkDesc: "Un aperçu du style visuel proposé par Roosle Studio.",
+        p1Title: "Site Vitrine Agence",
+        p1Desc: "Page d'accueil structurée, présentation des offres et formulaire de demande clair.",
+        p2Title: "Identité de Marque",
+        p2Desc: "Emblème minimaliste, déclinaisons et palette cohérente pour votre activité.",
+        p3Title: "Affiches & Publicités",
+        p3Desc: "Visuels accrocheurs conçus pour mettre en avant vos offres et promotions.",
+        secOrderTag: "Commande",
+        secOrderTitle: "Démarrer votre projet",
+        secOrderDesc: "Remplissez ce formulaire : votre demande est enregistrée et visible dans l'espace admin.",
+        lblName: "Nom ou entreprise *",
+        lblContact: "Email ou téléphone *",
+        lblService: "Service souhaité *",
+        lblNotes: "Détails du projet",
+        submitOrder: "Envoyer la demande",
+        orderSuccess: "Votre demande a bien été enregistrée ! Vous pouvez la consulter dans l'Espace Admin.",
+        adminTitle: "Tableau de bord des commandes",
+        adminSub: "Stockage local sur ce navigateur (code PIN actif).",
+        clearOrders: "Vider la liste",
+        closeAdmin: "Fermer",
+        thClient: "Client",
+        thContact: "Contact",
+        thService: "Service",
+        thNotes: "Notes",
+        thStatus: "Statut",
+        thAction: "Action",
+        pinTitle: "Accès Espace Admin",
+        pinDesc: "Entrez le code PIN à 4 chiffres pour gérer les commandes.",
+        pinWrong: "Code PIN incorrect.",
+        cancelBtn: "Annuler",
+        unlockBtn: "Débloquer",
+        footerCopy: "Web, Logos & Publicité.",
+        footerPrices: "Sites Web : 150 € • Logos & Publicité : 80 €",
+        statusPending: "En cours",
+        statusDone: "Terminé",
+        toggleStatus: "Changer statut",
+        deleteRow: "Supprimer",
+        noOrders: "Aucune commande enregistrée pour le moment."
+      },
+      en: {
+        brandSub: "Web • Logos • Advertising",
+        navServices: "Services",
+        navPricing: "Pricing",
+        navWork: "Work",
+        navOrder: "Order",
+        adminBtn: "Admin Space",
+        heroBadge: "Digital Studio • Clear Pricing",
+        heroTitle1: "Build a strong brand with ",
+        heroTitle2: "Roosle Studio",
+        heroDesc: "Modern websites at €150, custom logos and advertising visuals at €80. Fast delivery, clean work, zero hidden fees.",
+        ctaOrder: "Order a project",
+        ctaPricing: "View pricing",
+        statWeb: "Full Website",
+        statLogo: "Logo & Ads",
+        statDelay: "Turnaround time",
+        showcaseLabel: "Direct Offers",
+        miniWebTitle: "Website Creation",
+        miniWebDesc: "Modern, responsive showcase ready to launch",
+        miniLogoTitle: "Logos & Advertising",
+        miniLogoDesc: "Brand identity, posters and ad banners",
+        secServicesTag: "Services & Pricing",
+        secServicesTitle: "Two clear and transparent plans",
+        secServicesDesc: "Pick the offer that fits your project. Every price is fixed upfront.",
+        tagWeb: "Web Development",
+        cardWebTitle: "Business Website",
+        cardWebDesc: "Ideal for presenting your business, services and receiving client inquiries.",
+        webF1: "Responsive design for mobile & desktop",
+        webF2: "Clear sections: about, offers, contact",
+        webF3: "Clean code ready for GitHub Pages or hosting",
+        webF4: "Revisions included before final delivery",
+        orderWebBtn: "Choose Website — €150",
+        tagDesign: "Branding & Ads",
+        cardLogoTitle: "Logos & Ad Visuals",
+        cardLogoDesc: "Stand out with a memorable logo and visuals built for your promotions.",
+        logoF1: "Original logo on light, dark & transparent backgrounds",
+        logoF2: "Ad creatives for social media & campaigns",
+        logoF3: "Cohesive colors and clean typography",
+        logoF4: "Fast delivery in high quality",
+        orderLogoBtn: "Choose Logos & Ads — €80",
+        secWorkTag: "Preview",
+        secWorkTitle: "Sample creations",
+        secWorkDesc: "A look at the visual style crafted by Roosle Studio.",
+        p1Title: "Agency Landing Page",
+        p1Desc: "Structured homepage, clear service overview and inquiry form.",
+        p2Title: "Brand Identity",
+        p2Desc: "Minimal mark, variations and balanced color palette.",
+        p3Title: "Posters & Ads",
+        p3Desc: "Eye-catching visuals designed to highlight offers and launches.",
+        secOrderTag: "Order",
+        secOrderTitle: "Start your project",
+        secOrderDesc: "Fill out this form: your request is saved and visible in the admin space.",
+        lblName: "Name or company *",
+        lblContact: "Email or phone *",
+        lblService: "Selected service *",
+        lblNotes: "Project details",
+        submitOrder: "Submit request",
+        orderSuccess: "Your request has been saved! You can view it in the Admin Space.",
+        adminTitle: "Orders Dashboard",
+        adminSub: "Stored locally in this browser (PIN protected).",
+        clearOrders: "Clear all",
+        closeAdmin: "Close",
+        thClient: "Client",
+        thContact: "Contact",
+        thService: "Service",
+        thNotes: "Notes",
+        thStatus: "Status",
+        thAction: "Action",
+        pinTitle: "Admin Space Access",
+        pinDesc: "Enter the 4-digit PIN code to manage orders.",
+        pinWrong: "Incorrect PIN code.",
+        cancelBtn: "Cancel",
+        unlockBtn: "Unlock",
+        footerCopy: "Web, Logos & Advertising.",
+        footerPrices: "Websites: €150 • Logos & Ads: €80",
+        statusPending: "Pending",
+        statusDone: "Completed",
+        toggleStatus: "Toggle status",
+        deleteRow: "Delete",
+        noOrders: "No orders recorded yet."
+      },
+      ar: {
+        brandSub: "مواقع ويب • شعارات • إعلان",
+        navServices: "الخدمات",
+        navPricing: "الأسعار",
+        navWork: "الأعمال",
+        navOrder: "اطلب الآن",
+        adminBtn: "لوحة الإدارة",
+        heroBadge: "استوديو رقمي • أسعار واضحة",
+        heroTitle1: "أبرز مشروعك بقوة مع ",
+        heroTitle2: "Roosle Studio",
+        heroDesc: "تصميم مواقع ويب عصرية بـ 150 €، وشعارات وتصاميم إعلانية بـ 80 €. جودة عالية وسرعة في التنفيذ بدون رسوم مخفية.",
+        ctaOrder: "اطلب مشروعك",
+        ctaPricing: "عرض الأسعار",
+        statWeb: "موقع ويب متكامل",
+        statLogo: "شعارات وإعلانات",
+        statDelay: "مدة التسليم",
+        showcaseLabel: "عروض مباشرة",
+        miniWebTitle: "تصميم موقع ويب",
+        miniWebDesc: "واجهة عصرية متجاوبة وجاهزة للنشر",
+        miniLogoTitle: "شعارات وإعلانات",
+        miniLogoDesc: "هوية بصرية، ملصقات وتصاميم إعلانية",
+        secServicesTag: "الخدمات والأسعار",
+        secServicesTitle: "باقتان واضحتان بأسعار ثابتة",
+        secServicesDesc: "اختر العرض المناسب لمشروعك مع تسعير واضح ومباشر.",
+        tagWeb: "تطوير الويب",
+        cardWebTitle: "موقع ويب احترافي",
+        cardWebDesc: "مناسب للتعريف بنشاطك وعرض خدماتك واستقبال طلبات العملاء.",
+        webF1: "تصميم عصري متوافق مع الهاتف والحاسوب",
+        webF2: "أقسام منظمة: نبذة، خدمات، تواصل",
+        webF3: "كود نظيف جاهز للنشر على GitHub Pages أو استضافة",
+        webF4: "تعديلات مضمنة قبل التسليم النهائي",
+        orderWebBtn: "اختيار موقع ويب — 150 €",
+        tagDesign: "الهوية والإعلان",
+        cardLogoTitle: "شعارات وتصاميم إعلانية",
+        cardLogoDesc: "عزز حضور علامتك بشعار مميز وتصاميم جذابة لحملاتك.",
+        logoF1: "شعار أصلي بخلفية فاتحة وداكنة وشفافة",
+        logoF2: "تصاميم إعلانية لمنصات التواصل والعروض",
+        logoF3: "تناغم الألوان واختيار خطوط أنيقة",
+        logoF4: "تسليم سريع بجودة عالية",
+        orderLogoBtn: "اختيار شعارات وإعلان — 80 €",
+        secWorkTag: "نماذج",
+        secWorkTitle: "أمثلة من التصاميم",
+        secWorkDesc: "لمحة عن الأسلوب البصري الذي يقدمه Roosle Studio.",
+        p1Title: "موقع تعريفي لوكالة",
+        p1Desc: "صفحة رئيسية منظمة مع عرض واضح للخدمات ونموذج طلب.",
+        p2Title: "هوية بصرية للعلامة",
+        p2Desc: "رمز بسيط ومميز مع تنسيق متكامل للألوان.",
+        p3Title: "ملصقات وإعلانات",
+        p3Desc: "تصاميم لافتة لإبراز العروض والحملات الترويجية.",
+        secOrderTag: "طلب خدمة",
+        secOrderTitle: "ابدأ مشروعك الآن",
+        secOrderDesc: "املأ النموذج وسيتم حفظ طلبك وعرضه في لوحة الإدارة.",
+        lblName: "الاسم أو الشركة *",
+        lblContact: "البريد الإلكتروني أو الهاتف *",
+        lblService: "الخدمة المطلوبة *",
+        lblNotes: "تفاصيل المشروع",
+        submitOrder: "إرسال الطلب",
+        orderSuccess: "تم حفظ طلبك بنجاح! يمكنك متابعته من لوحة الإدارة.",
+        adminTitle: "جدول إدارة الطلبات",
+        adminSub: "محفوظ محلياً في هذا المتصفح (محمي برمز PIN).",
+        clearOrders: "مسح الكل",
+        closeAdmin: "إغلاق",
+        thClient: "العميل",
+        thContact: "التواصل",
+        thService: "الخدمة",
+        thNotes: "الملاحظات",
+        thStatus: "الحالة",
+        thAction: "إجراء",
+        pinTitle: "الدخول إلى لوحة الإدارة",
+        pinDesc: "أدخل رمز PIN المكون من 4 أرقام لإدارة الطلبات.",
+        pinWrong: "رمز PIN غير صحيح.",
+        cancelBtn: "إلغاء",
+        unlockBtn: "دخول",
+        footerCopy: "مواقع ويب، شعارات وإعلان.",
+        footerPrices: "مواقع الويب: 150 € • شعارات وإعلان: 80 €",
+        statusPending: "قيد التنفيذ",
+        statusDone: "مكتمل",
+        toggleStatus: "تغيير الحالة",
+        deleteRow: "حذف",
+        noOrders: "لا توجد طلبات مسجلة حالياً."
+      },
+      kab: {
+        brandSub: "Isiten Web • Iluɣuten • Adellel",
+        navServices: "Imeẓla",
+        navPricing: "Ssumat",
+        navWork: "Ayen Nexdem",
+        navOrder: "Suter",
+        adminBtn: "Tallunt Admin",
+        heroBadge: "Axxam Umḍin • Ssumat Sbedden",
+        heroTitle1: "Snerni tamagit-ik s ",
+        heroTitle2: "Roosle Studio",
+        heroDesc: "Axeddam n yisiten web s 150 €, iluɣuten d yisɣan n wedellel s 80 €. Zirb, cbeḥ, s war lexṣaṣ i yeffren.",
+        ctaOrder: "Suter asenfar",
+        ctaPricing: "Wali ssumat",
+        statWeb: "Asmel Web Yemmden",
+        statLogo: "Iluɣuten & Adellel",
+        statDelay: "Akud n usiwweḍ",
+        showcaseLabel: "Isutar Usbiḍen",
+        miniWebTitle: "Axeddam n Usitel Web",
+        miniWebDesc: "Aɣanib yettbanen akken iwata deg yal allal",
+        miniLogoTitle: "Iluɣuten & Adellel",
+        miniLogoDesc: "Tamagit isliɣen, iɣmisen d yisɣan n wedellel",
+        secServicesTag: "Imeẓla & Ssumat",
+        secServicesTitle: "Snat n tɣawsiwin s wazal ibanen",
+        secServicesDesc: "Fren ayen iwulmen asenfar-ik. Yal ssuma tettwassen seg tazwara.",
+        tagWeb: "Aseɣnew Web",
+        cardWebTitle: "Asmel Web Amsadur",
+        cardWebDesc: "Iwulem i ussken n umahil-ik, imeẓla-k d ussuter n yimɣaren.",
+        webF1: "Aɣanib aḥerki i yellan deg tilifun d uselkim",
+        webF2: "Tigejda yettbanen : aglam, imeẓla, anermis",
+        webF3: "Tangalt zeddigen i GitHub Pages neɣ asennef",
+        webF4: "Ibeddilen llan uqbel taggara",
+        orderWebBtn: "Fren Asmel Web — 150 €",
+        tagDesign: "Tamagit & Adellel",
+        cardLogoTitle: "Iluɣuten & Isɣan n Wedellel",
+        cardLogoDesc: "Ssiweḍ izen-ik s yiluɣuten yemmalen d yisɣan i yidles-ik.",
+        logoF1: "Aluɣu amaynut s yiniten yemgaraden d udem ilelli",
+        logoF2: "Isɣan n wedellel i yiẓeḍwa inmettiyen",
+        logoF3: "Amsawi n yiniten d yisekkilen zeddigen",
+        logoF4: "Asiweḍ s tɣawla s tɣara ifazen",
+        orderLogoBtn: "Fren Iluɣuten & Adellel — 80 €",
+        secWorkTag: "Aẓray",
+        secWorkTitle: "Imedyaten n yixeddimen",
+        secWorkDesc: "Aẓray ɣef uɣanib i d-yettak Roosle Studio.",
+        p1Title: "Asmel n Tnegga",
+        p1Desc: "Asebter amezwaru yettwabnan akken iwata s tferkit n ussuter.",
+        p2Title: "Tamagit n Tnegga",
+        p2Desc: "Azamul fessusen d yiniten yemṣadan i umahil-ik.",
+        p3Title: "Iɣmisen & Adellel",
+        p3Desc: "Isɣan ijehden i ussken n yisutar d yidles-ik.",
+        secOrderTag: "Assuter",
+        secOrderTitle: "Bdu asenfar-ik",
+        secOrderDesc: "Ččar tiferkit-a : assuter-ik ad yettwakles deg tallunt admin.",
+        lblName: "Isem neɣ takebbanit *",
+        lblContact: "Imayl neɣ tilifun *",
+        lblService: "Ameẓlu yettwasutren *",
+        lblNotes: "Talɣut ɣef usenfar",
+        submitOrder: "Azen assuter",
+        orderSuccess: "Assuter-ik yettwakles ! Tzemreḍ ad t-twaliḍ deg tallunt Admin.",
+        adminTitle: "Tafelwit n yisutar",
+        adminSub: "Yettwakles deg yiminig-a (s tengalt PIN).",
+        clearOrders: "Sfeḍ akk",
+        closeAdmin: "Mdel",
+        thClient: "Amɣar",
+        thContact: "Anermis",
+        thService: "Ameẓlu",
+        thNotes: "Tazmilt",
+        thStatus: "Addad",
+        thAction: "Tigawt",
+        pinTitle: "Akcam ɣer Tallunt Admin",
+        pinDesc: "Sekcem tangalt PIN n 4 n yizwilen i usefrek n yisutar.",
+        pinWrong: "Tangalt PIN mačči d tinna.",
+        cancelBtn: "Sefsex",
+        unlockBtn: "Ldi",
+        footerCopy: "Isiten Web, Iluɣuten & Adellel.",
+        footerPrices: "Isiten Web : 150 € • Iluɣuten & Adellel : 80 €",
+        statusPending: "Yetteddu",
+        statusDone: "Immed",
+        toggleStatus: "Beddel addad",
+        deleteRow: "Kkes",
+        noOrders: "Ulac isutar yettwaklsen ar tura."
+      }
+    };
+
+    let currentLang = "fr";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang] || translations.fr;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
         }
+      });
 
-        // 5. RENDER PORTFOLIO CARDS
-        function renderPortfolio() {
-            const grid = document.getElementById('portfolio-grid');
-            grid.innerHTML = '';
+      renderOrders();
+    }
 
-            portfolioData.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'group p-8 rounded-3xl bg-obsidian-950 border border-zinc-800 hover:border-zinc-600 transition-all flex flex-col justify-between min-h-[260px] relative overflow-hidden';
-                card.innerHTML = `
-                    <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/[0.03] group-hover:bg-white/[0.07] transition-colors"></div>
-                    <div class="flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 font-medium">
-                            ${item.tag[currentLang]}
-                        </span>
-                        <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white">
-                            <i data-lucide="${item.icon}" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <div class="mt-10">
-                        <h3 class="font-display text-2xl font-bold text-white tracking-tight">${item.title}</h3>
-                        <p class="text-zinc-400 text-sm mt-2 leading-relaxed">${item.desc[currentLang]}</p>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
 
-            lucide.createIcons();
-        }
+    function saveOrders(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
 
-        // 6. POPULATE ORDER SELECT DROPDOWN
-        function populateOrderDropdown() {
-            const select = document.getElementById('order-package');
-            const previousVal = select.value;
-            select.innerHTML = '';
+    function selectService(value) {
+      const sel = document.getElementById("serviceSelect");
+      if (sel) sel.value = value;
+    }
 
-            packagesData.forEach(pkg => {
-                const opt = document.createElement('option');
-                opt.value = pkg.id;
-                opt.textContent = `${pkg.titles[currentLang]} — ${pkg.price}`;
-                select.appendChild(opt);
-            });
+    function renderOrders() {
+      const tbody = document.getElementById("ordersTableBody");
+      const dict = translations[currentLang] || translations.fr;
+      const orders = getOrders();
 
-            if (previousVal) {
-                select.value = previousVal;
-            }
-            updateOrderSummary();
-        }
+      if (!orders.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:22px;">${dict.noOrders}</td></tr>`;
+        return;
+      }
 
-        function updateOrderSummary() {
-            const select = document.getElementById('order-package');
-            const pkg = packagesData.find(p => p.id === select.value) || packagesData[0];
-            document.getElementById('selected-pack-name').textContent = pkg.titles[currentLang];
-            document.getElementById('selected-pack-price').textContent = pkg.price;
-        }
+      tbody.innerHTML = orders.map(item => `
+        <tr>
+          <td><strong>${escapeHtml(item.name)}</strong></td>
+          <td>${escapeHtml(item.contact)}</td>
+          <td>${escapeHtml(item.service)}</td>
+          <td>${escapeHtml(item.notes || "-")}</td>
+          <td>
+            <span class="status-pill ${item.done ? "st-done" : "st-pending"}">
+              ${item.done ? dict.statusDone : dict.statusPending}
+            </span>
+          </td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleOrder('${item.id}')">${dict.toggleStatus}</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="deleteOrder('${item.id}')">${dict.deleteRow}</button>
+          </td>
+        </tr>
+      `).join("");
+    }
 
-        window.selectPackageForOrder = function(pkgId) {
-            const select = document.getElementById('order-package');
-            select.value = pkgId;
-            updateOrderSummary();
+    function toggleOrder(id) {
+      const orders = getOrders().map(o => o.id === id ? { ...o, done: !o.done } : o);
+      saveOrders(orders);
+      renderOrders();
+    }
 
-            document.getElementById('order-confirmation').classList.add('hidden');
-            document.getElementById('order-form').classList.remove('hidden');
-            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
-        };
+    function deleteOrder(id) {
+      const orders = getOrders().filter(o => o.id !== id);
+      saveOrders(orders);
+      renderOrders();
+    }
 
-        // 7. LANGUAGE SWITCHER ENGINE (FR / EN / AR / KAB)
-        window.setLanguage = function(lang) {
-            currentLang = lang;
-            const htmlEl = document.documentElement;
-            htmlEl.lang = lang;
-            htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-            // Update active button styling
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                if (btn.dataset.langBtn === lang) {
-                    btn.classList.remove('text-zinc-400', 'hover:text-white');
-                    btn.classList.add('bg-white', 'text-black');
-                } else {
-                    btn.classList.remove('bg-white', 'text-black');
-                    btn.classList.add('text-zinc-400', 'hover:text-white');
-                }
-            });
+    // Events
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
 
-            // Translate static DOM nodes
-            const dict = translations[lang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.textContent = dict[key];
-                }
-            });
+    document.getElementById("orderForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const contact = document.getElementById("clientContact").value.trim();
+      const service = document.getElementById("serviceSelect").value;
+      const notes = document.getElementById("projectNotes").value.trim();
+      if (!name || !contact) return;
 
-            // Re-render dynamic components in the selected language
-            renderPricing();
-            renderPortfolio();
-            populateOrderDropdown();
-        };
+      const orders = getOrders();
+      orders.unshift({
+        id: String(Date.now()),
+        name,
+        contact,
+        service,
+        notes,
+        done: false
+      });
+      saveOrders(orders);
+      renderOrders();
 
-        // Category Filter Listeners
-        document.querySelectorAll('.pricing-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.pricing-filter-btn').forEach(b => {
-                    b.classList.remove('bg-white', 'text-black');
-                    b.classList.add('bg-zinc-900', 'border', 'border-zinc-700', 'text-zinc-300');
-                });
-                btn.classList.remove('bg-zinc-900', 'border', 'border-zinc-700', 'text-zinc-300');
-                btn.classList.add('bg-white', 'text-black');
-                currentFilter = btn.dataset.filter;
-                renderPricing();
-            });
-        });
+      e.target.reset();
+      const successBox = document.getElementById("orderSuccess");
+      successBox.classList.add("success");
+      setTimeout(() => successBox.classList.remove("success"), 4500);
+    });
 
-        document.getElementById('order-package').addEventListener('change', updateOrderSummary);
+    // Admin PIN Modal
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const adminPanel = document.getElementById("adminPanel");
 
-        // =================================================================
-        // 8. LOCAL STORAGE ORDER ENGINE & ADMIN DASHBOARD (PIN: 1234)
-        // =================================================================
-        const STORAGE_ORDERS_KEY = 'roosle_studio_orders_v1';
-        const STORAGE_SETTINGS_KEY = 'roosle_studio_settings_v1';
-        let isAdminUnlocked = false;
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      pinError.textContent = "";
+      pinInput.value = "";
+      pinModal.classList.add("open");
+      setTimeout(() => pinInput.focus(), 50);
+    });
 
-        function getSettings() {
-            try {
-                const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
-                return raw ? JSON.parse(raw) : { pin: '1234', webhookUrl: '', whatsapp: '' };
-            } catch (e) {
-                return { pin: '1234', webhookUrl: '', whatsapp: '' };
-            }
-        }
+    document.getElementById("cancelPinBtn").addEventListener("click", () => {
+      pinModal.classList.remove("open");
+    });
 
-        function saveSettingsToStorage(settings) {
-            try {
-                localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
-            } catch (e) {}
-        }
+    function tryUnlock() {
+      const dict = translations[currentLang] || translations.fr;
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        pinModal.classList.remove("open");
+        adminPanel.classList.add("open");
+        renderOrders();
+        adminPanel.scrollIntoView({ behavior: "smooth" });
+      } else {
+        pinError.textContent = dict.pinWrong;
+      }
+    }
 
-        function getOrders() {
-            try {
-                const raw = localStorage.getItem(STORAGE_ORDERS_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                return [];
-            }
-        }
+    document.getElementById("confirmPinBtn").addEventListener("click", tryUnlock);
+    pinInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") tryUnlock();
+    });
 
-        function saveOrders(orders) {
-            try {
-                localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
-            } catch (e) {}
-            updateAdminBadges();
-        }
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      adminPanel.classList.remove("open");
+    });
 
-        function updateAdminBadges() {
-            const orders = getOrders();
-            const newCount = orders.filter(o => o.status === 'new').length;
-            const badgeVal = newCount > 0 ? newCount : orders.length;
+    document.getElementById("clearOrdersBtn").addEventListener("click", () => {
+      saveOrders([]);
+      renderOrders();
+    });
 
-            const footerBadge = document.getElementById('footer-admin-badge');
-            const mobileBadge = document.getElementById('mobile-admin-badge');
-            const totalCountEl = document.getElementById('admin-total-count');
-
-            if (footerBadge) footerBadge.textContent = badgeVal;
-            if (mobileBadge) mobileBadge.textContent = badgeVal;
-            if (totalCountEl) totalCountEl.textContent = orders.length;
-        }
-
-        // Order Form Submission (Saves Locally + Optional Webhook/WhatsApp)
-        document.getElementById('order-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const errorBox = document.getElementById('order-error');
-            errorBox.classList.add('hidden');
-
-            const name = document.getElementById('client-name').value.trim();
-            const contact = document.getElementById('client-contact').value.trim();
-            const brief = document.getElementById('client-brief').value.trim();
-
-            if (!name || !contact) {
-                errorBox.classList.remove('hidden');
-                return;
-            }
-
-            const pkgId = document.getElementById('order-package').value;
-            const pkg = packagesData.find(p => p.id === pkgId) || packagesData[0];
-            const refCode = '#RSL-' + Math.floor(1000 + Math.random() * 9000);
-            const now = new Date();
-
-            const newOrder = {
-                id: Date.now(),
-                ref: refCode,
-                clientName: name,
-                clientContact: contact,
-                packageId: pkg.id,
-                packageTitle: pkg.titles[currentLang],
-                packageTitleFr: pkg.titles.fr,
-                price: pkg.price,
-                numericPrice: pkg.numericPrice,
-                brief: brief || '—',
-                lang: currentLang.toUpperCase(),
-                status: 'new',
-                createdAt: now.toLocaleString('fr-FR')
-            };
-
-            // 1. Save to Local Storage immediately
-            const orders = getOrders();
-            orders.unshift(newOrder);
-            saveOrders(orders);
-
-            if (isAdminUnlocked) {
-                renderAdminOrders();
-            }
-
-            // 2. Optional External Relay (Webhook / WhatsApp if configured in Admin)
-            const settings = getSettings();
-            if (settings.webhookUrl) {
-                try {
-                    fetch(settings.webhookUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify(newOrder)
-                    }).catch(() => {});
-                } catch (err) {}
-            }
-
-            if (settings.whatsapp) {
-                const cleanWa = settings.whatsapp.replace(/[^0-9]/g, '');
-                if (cleanWa) {
-                    const msg = encodeURIComponent(
-                        `Nouvelle commande Roosle Studio ${refCode}\n` +
-                        `Client: ${name}\nContact: ${contact}\n` +
-                        `Pack: ${pkg.titles.fr} (${pkg.price})\nDétails: ${brief || 'Aucun'}`
-                    );
-                    window.open(`https://wa.me/${cleanWa}?text=${msg}`, '_blank');
-                }
-            }
-
-            // 3. Show Receipt
-            document.getElementById('receipt-ref').textContent = refCode;
-            document.getElementById('receipt-client').textContent = `${name} (${contact})`;
-            document.getElementById('receipt-pack').textContent = pkg.titles[currentLang];
-            document.getElementById('receipt-price').textContent = pkg.price;
-
-            document.getElementById('order-form').classList.add('hidden');
-            document.getElementById('order-confirmation').classList.remove('hidden');
-            lucide.createIcons();
-        });
-
-        document.getElementById('new-order-btn').addEventListener('click', () => {
-            document.getElementById('order-form').reset();
-            updateOrderSummary();
-            document.getElementById('order-confirmation').classList.add('hidden');
-            document.getElementById('order-form').classList.remove('hidden');
-        });
-
-        // Admin Modal Controls
-        window.openAdminModal = function() {
-            document.getElementById('admin-modal').classList.remove('hidden');
-            document.getElementById('admin-pin-error').classList.add('hidden');
-            if (isAdminUnlocked) {
-                document.getElementById('admin-lock-screen').classList.add('hidden');
-                document.getElementById('admin-workspace').classList.remove('hidden');
-                renderAdminOrders();
-            } else {
-                document.getElementById('admin-lock-screen').classList.remove('hidden');
-                document.getElementById('admin-workspace').classList.add('hidden');
-                document.getElementById('admin-pin-input').value = '';
-                setTimeout(() => document.getElementById('admin-pin-input').focus(), 50);
-            }
-            lucide.createIcons();
-        };
-
-        window.closeAdminModal = function() {
-            document.getElementById('admin-modal').classList.add('hidden');
-        };
-
-        window.lockAdmin = function() {
-            isAdminUnlocked = false;
-            document.getElementById('admin-workspace').classList.add('hidden');
-            document.getElementById('admin-lock-screen').classList.remove('hidden');
-            document.getElementById('admin-pin-input').value = '';
-        };
-
-        document.getElementById('admin-pin-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const entered = document.getElementById('admin-pin-input').value.trim();
-            const settings = getSettings();
-            if (entered === settings.pin) {
-                isAdminUnlocked = true;
-                document.getElementById('admin-pin-error').classList.add('hidden');
-                document.getElementById('admin-lock-screen').classList.add('hidden');
-                document.getElementById('admin-workspace').classList.remove('hidden');
-                loadSettingsInputs();
-                renderAdminOrders();
-            } else {
-                document.getElementById('admin-pin-error').classList.remove('hidden');
-            }
-        });
-
-        window.toggleAdminSettings = function() {
-            const panel = document.getElementById('admin-settings-panel');
-            panel.classList.toggle('hidden');
-            loadSettingsInputs();
-        };
-
-        function loadSettingsInputs() {
-            const s = getSettings();
-            document.getElementById('setting-new-pin').value = s.pin || '1234';
-            document.getElementById('setting-webhook-url').value = s.webhookUrl || '';
-            document.getElementById('setting-whatsapp').value = s.whatsapp || '';
-        }
-
-        window.saveAdminSettings = function() {
-            const newPin = document.getElementById('setting-new-pin').value.trim() || '1234';
-            const webhookUrl = document.getElementById('setting-webhook-url').value.trim();
-            const whatsapp = document.getElementById('setting-whatsapp').value.trim();
-
-            saveSettingsToStorage({ pin: newPin, webhookUrl, whatsapp });
-            const msg = document.getElementById('settings-saved-msg');
-            msg.classList.remove('opacity-0');
-            setTimeout(() => msg.classList.add('opacity-0'), 2500);
-        };
-
-        function renderAdminOrders() {
-            const orders = getOrders();
-            const listEl = document.getElementById('admin-orders-list');
-
-            const newCount = orders.filter(o => o.status === 'new').length;
-            const progressCount = orders.filter(o => o.status === 'progress').length;
-            const totalRevenue = orders.reduce((acc, o) => acc + (Number(o.numericPrice) || 0), 0);
-
-            document.getElementById('stat-orders-total').textContent = orders.length;
-            document.getElementById('stat-orders-new').textContent = newCount;
-            document.getElementById('stat-orders-progress').textContent = progressCount;
-            document.getElementById('stat-orders-revenue').textContent = `${totalRevenue} €`;
-            updateAdminBadges();
-
-            if (orders.length === 0) {
-                listEl.innerHTML = `
-                    <div class="p-12 rounded-2xl bg-obsidian-950 border border-zinc-800 text-center">
-                        <p class="text-zinc-400 text-sm">Aucune commande enregistrée pour le moment.</p>
-                        <p class="text-zinc-500 text-xs mt-1">Dès qu'un client valide le formulaire de commande, elle apparaît ici instantanément.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            listEl.innerHTML = orders.map(order => {
-                const statusLabels = {
-                    new: { text: 'Nouvelle', cls: 'bg-white text-black' },
-                    progress: { text: 'En cours', cls: 'bg-zinc-700 text-white' },
-                    done: { text: 'Terminée', cls: 'bg-zinc-900 border border-zinc-700 text-zinc-400' }
-                };
-                const st = statusLabels[order.status] || statusLabels.new;
-
-                return `
-                    <div class="p-5 rounded-2xl bg-obsidian-950 border border-zinc-800 hover:border-zinc-700 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <div class="space-y-1.5">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-mono font-bold text-white text-sm">${order.ref}</span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${st.cls}">${st.text}</span>
-                                <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400">${order.lang}</span>
-                                <span class="text-xs text-zinc-500">${order.createdAt}</span>
-                            </div>
-                            <div class="text-white font-semibold text-base">
-                                ${order.clientName} <span class="text-zinc-400 font-normal text-sm">• ${order.clientContact}</span>
-                            </div>
-                            <div class="text-sm text-zinc-300">
-                                <span class="font-semibold text-white">${order.packageTitleFr || order.packageTitle}</span> — <span class="font-display font-bold text-white">${order.price}</span>
-                            </div>
-                            <p class="text-xs text-zinc-400 bg-obsidian-900 border border-zinc-800/80 rounded-xl px-3 py-2 mt-2">
-                                ${order.brief}
-                            </p>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <select onchange="updateOrderStatus(${order.id}, this.value)" class="bg-obsidian-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                                <option value="new" ${order.status === 'new' ? 'selected' : ''}>Nouvelle</option>
-                                <option value="progress" ${order.status === 'progress' ? 'selected' : ''}>En cours</option>
-                                <option value="done" ${order.status === 'done' ? 'selected' : ''}>Terminée</option>
-                            </select>
-                            <button type="button" onclick="deleteOrder(${order.id})" title="Supprimer" class="p-2 rounded-xl bg-obsidian-900 border border-zinc-800 hover:border-white text-zinc-400 hover:text-white transition-colors">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        window.updateOrderStatus = function(orderId, newStatus) {
-            const orders = getOrders().map(o => o.id === orderId ? { ...o, status: newStatus } : o);
-            saveOrders(orders);
-            renderAdminOrders();
-        };
-
-        window.deleteOrder = function(orderId) {
-            const orders = getOrders().filter(o => o.id !== orderId);
-            saveOrders(orders);
-            renderAdminOrders();
-        };
-
-        window.exportOrdersJSON = function() {
-            const orders = getOrders();
-            const blob = new Blob([JSON.stringify(orders, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `roosle-studio-commandes-${new Date().toISOString().slice(0,10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-        };
-
-        window.exportOrdersCSV = function() {
-            const orders = getOrders();
-            const headers = ['Reference', 'Date', 'Client', 'Contact', 'Pack', 'Prix', 'Statut', 'Langue', 'Details'];
-            const rows = orders.map(o => [
-                o.ref,
-                o.createdAt,
-                `"${(o.clientName || '').replace(/"/g, '""')}"`,
-                `"${(o.clientContact || '').replace(/"/g, '""')}"`,
-                `"${(o.packageTitleFr || o.packageTitle || '').replace(/"/g, '""')}"`,
-                o.price,
-                o.status,
-                o.lang,
-                `"${(o.brief || '').replace(/"/g, '""')}"`
-            ].join(';'));
-
-            const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `roosle-studio-commandes-${new Date().toISOString().slice(0,10)}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-        };
-
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Initialize Default Language (FR) & Sync Admin Badges
-        setLanguage('fr');
-        updateAdminBadges();
-    </script>
+    // Initial render
+    applyLanguage("fr");
+  </script>
 </body>
 </html>
